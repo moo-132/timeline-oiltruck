@@ -34,6 +34,8 @@ const out=path.resolve('tests/pcu-browser.png'),pngFile=path.resolve('tests/pcu-
   assert(volumes.every(v=>Number.isFinite(v.pct)&&v.pct>=0&&v.pct<=100),'volume bar within 0–100%');
   assert(volumes.some(v=>v.pct===100),'max trip volume fills bar');
   assert(volumes.every(v=>v.num==='42,000'),'numeric volume preserved');
+  assert(volumes.every(v=>v.num===v.num.trim()),'numeric labels remain readable');
+  assert((await page.locator('#tlBody tr').first().locator('td').count())===8,'heatmap must not add another column');
   const values=await page.locator('#pcuCard .pcu-bar-value').allTextContents();
   assert.equal(values[0],'41.25');assert.equal(values[5],'35.75');
   assert.equal(await page.locator('#pcuCard .pcu-bar-over').count(),1);
