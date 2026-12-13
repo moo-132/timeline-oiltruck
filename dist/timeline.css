@@ -104,14 +104,11 @@
 /* Show the original sheet trip number beside the original arrival rank in the leftmost column. */
 .tl-table td.tl-seq-cell::after{content:attr(data-trip-label);display:inline-block;margin-left:5px;padding:0 4px;border-radius:5px;background:#dceaf9;color:#245785;font:700 10px 'Sarabun',Tahoma,sans-serif;vertical-align:middle;white-space:nowrap}
 
-/* Per-trip receipt volume, scaled to maximum trip of selected day. */
-.tl-table{min-width:1560px}
-.tl-table th.tl-volume-head{width:160px;font-size:12px;line-height:1.3}
-.tl-volume-head small{font-size:10px;font-weight:500}
-.tl-table td.tl-volume-cell{padding:0 9px}
-.tl-volume-track{position:relative;height:12px;width:100%;background:#e7edf4;border-radius:6px;overflow:hidden}
-.tl-volume-bar{height:100%;min-width:0;border-radius:6px}
-.tl-volume-bar.orange{background:#f3a13a}
-.tl-volume-bar.teal{background:#18a5bd}
-.tl-volume-bar.purple{background:#9672cd}
+/* Volume heatmap bar shares the existing numeric receipt column. */
+.tl-table td.tl-volume-cell{position:relative;isolation:isolate;overflow:hidden;padding:0 7px;text-align:right;font-variant-numeric:tabular-nums}
+.tl-volume-cell .tl-volume-bar{position:absolute;inset:3px auto 3px 0;height:auto;border-radius:0 6px 6px 0;opacity:.36;z-index:-1;pointer-events:none}
+.tl-volume-cell .tl-volume-bar.orange{background:#f3a13a}
+.tl-volume-cell .tl-volume-bar.teal{background:#18a5bd}
+.tl-volume-cell .tl-volume-bar.purple{background:#9672cd}
+.tl-volume-cell .tl-volume-label{position:relative;z-index:1;color:#152536;text-shadow:0 1px 0 #ffffff55}
 @media print{.tl-volume-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
