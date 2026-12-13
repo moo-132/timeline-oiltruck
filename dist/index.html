@@ -214,7 +214,7 @@ window.FuelSheet={load(){return new Promise((resolve,reject)=>{
   const limit=root.FuelPCU.LIMIT;
   const maxValue=Math.max(limit,...hours.map(x=>x.pcuWithSafety));
   const yMax=Math.max(45,Math.ceil((maxValue+5)/10)*10);
-  const left=72,top=36,bottom=294,plotHeight=bottom-top,group=104,barWidth=48,width=left+group*hours.length+34;
+  const table=document.querySelector('.tl-table'),axisBox=document.getElementById('tlAxis');const left=44,top=36,bottom=294,plotHeight=bottom-top,group=104,barWidth=48,width=left+group*hours.length;host.style.setProperty('--pcu-left',(axisBox?.offsetWidth&&table?table.offsetWidth-axisBox.offsetWidth:650)+'px');
   const yOf=v=>bottom-v/yMax*plotHeight;
   const summary=host.querySelector('.pcu-summary');
   const chart=host.querySelector('.pcu-graphic');
@@ -239,6 +239,7 @@ window.FuelSheet={load(){return new Promise((resolve,reject)=>{
   svg.append(svgElement('text',{x:width-16,y:thresholdY-8,'text-anchor':'end',class:'pcu-limit-label'},'เกณฑ์อ้างอิง 38 PCU'));
   hours.forEach((item,index)=>{
    const cx=left+group*index+group/2;
+   svg.append(svgElement('line',{x1:cx-group/2,y1:top,x2:cx-group/2,y2:bottom,stroke:'#d6e1eb','stroke-width':1}));
    const y=yOf(item.pcuWithSafety);
    const bar=svgElement('rect',{x:cx-barWidth/2,y,width:barWidth,height:Math.max(0,bottom-y),rx:10,class:item.exceedsLimit?'pcu-bar-over':'pcu-bar-normal',tabindex:0});
    bar.append(svgElement('title',{},item.range+' น. | สูงสุด '+item.time+' น. | ขามา '+item.incoming+' คัน | ขากลับ '+item.outgoing+' คัน | รวม '+item.total+' คัน | PCU '+fmt(item.pcu)+' | รวม SF '+fmt(item.pcuWithSafety)));
@@ -246,14 +247,14 @@ window.FuelSheet={load(){return new Promise((resolve,reject)=>{
    bar.addEventListener('focus',()=>showDetail(item,details));
    svg.append(bar);
    svg.append(svgElement('text',{x:cx,y:Math.max(21,y-9),'text-anchor':'middle',class:'pcu-bar-value'},fmt(item.pcuWithSafety)));
-   svg.append(svgElement('text',{x:cx,y:bottom+28,'text-anchor':'middle',class:'pcu-x-label'},String(item.hour).padStart(2,'0')+':00'));
+   svg.append(svgElement('text',{x:cx-group/2,y:bottom+28,'text-anchor':'middle',class:'pcu-x-label'},String(item.hour).padStart(2,'0')+':00'));
    svg.append(svgElement('text',{x:cx,y:bottom+52,'text-anchor':'middle',class:'pcu-count-line'},'มา '+item.incoming+' | กลับ '+item.outgoing));
    svg.append(svgElement('text',{x:cx,y:bottom+72,'text-anchor':'middle',class:'pcu-total-line'},'รวม '+item.total+' คัน'));
    svg.append(svgElement('text',{x:cx,y:bottom+91,'text-anchor':'middle',class:'pcu-peak-line'},'สูงสุด '+item.time));
   });
   const axis=svgElement('text',{x:18,y:20,class:'pcu-axis-label'},'PCU รวม SF 1.10');
   svg.append(axis);
-  chart.append(svg);
+  chart.append(svg);svg.setAttribute('preserveAspectRatio','none');
   showDetail(hours.reduce((a,b)=>a.pcuWithSafety>=b.pcuWithSafety?a:b),details);
   host.hidden=false;
  }
@@ -343,8 +344,8 @@ for(const r of [...rows].sort((a,b)=>a.start-b.start)){
 }
 const baseMin=Math.min(...rows.map(r=>r.start)),baseMax=Math.max(...rows.map(r=>r.finish??r.start),...rows.map(r=>r.unload??r.start));
 // Do not extend the chart axis earlier than 06:00, even if the modeled trip begins before that.
-const min=Math.max(6*60,Math.floor((showTravel?baseMin-60:baseMin)/60)*60);
-const max=Math.max(18*60,min+60,Math.ceil((showTravel?Math.max(...rows.map(r=>(r.finish??r.start)+60)):baseMax)/60)*60),span=max-min;
+const min=6*60;
+const max=Math.max(18*60,Math.ceil(Math.max(baseMax,...rows.map(r=>(r.finish??r.start)+60))/60)*60),span=max-min;
 host.querySelectorAll('.tl-travel-legend').forEach(el=>{el.hidden=!showTravel});
 const fmt=n=>String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(n%60).padStart(2,'0')+(n>=1440?' +1 วัน':'');
 const qty=rows.reduce((s,r)=>s+r.volume,0),durations=rows.filter(r=>r.finish!==null).map(r=>r.finish-r.start),avg=durations.length?Math.round(durations.reduce((a,b)=>a+b)/durations.length):null;
@@ -564,14 +565,14 @@ select.onchange=showDay;refresh.onclick=refreshSheet;await refreshSheet();
 })();
 </script><script>
 (function(){
-const panel=document.createElement('section');panel.style.cssText='margin:12px 16px;padding:12px 16px;border:1px solid #aab8c8;border-radius:12px;background:white;color:#182b40;display:flex;align-items:center;gap:16px;flex-wrap:wrap';
-panel.innerHTML='<div><small>Effective Stock ล่าสุด · Fuel Oil</small><div><strong style="font-size:26px">—</strong> ML</div><small class="fo-status" role="status">กำลังโหลดข้อมูล…</small></div><button type="button" style="padding:8px">รีเฟรช</button>';
-document.body.prepend(panel);const value=panel.querySelector('strong'),status=panel.querySelector('.fo-status'),button=panel.querySelector('button');let last=null;
+const panel=document.createElement('section');panel.style.cssText='position:absolute;left:12px;top:12px;width:calc(var(--pcu-left,650px) - 32px);max-width:620px;padding:20px;border:1px solid #c4dce5;border-top:4px solid #0785a7;border-radius:20px;background:#f5fbfd;color:#07516b';
+panel.innerHTML='<h2 style="margin:0 0 12px;font-size:20px">Effective Stock (ML.)</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center"><div><strong style="font-size:clamp(28px,4vw,54px)">—</strong><div class="fo-percent" style="font-size:24px;font-weight:bold">—</div><div class="fo-change">—</div><progress max="18" value="0" style="width:100%;accent-color:#e8ae00"></progress><small>18 ML</small></div><svg viewBox="0 0 160 190" style="width:100%;max-height:210px"><defs><clipPath id="foTankClip"><rect x="12" y="12" width="108" height="160" rx="22"/></clipPath><linearGradient id="foOil"><stop stop-color="#ffdb52"/><stop offset=".5" stop-color="#ffbd00"/><stop offset="1" stop-color="#ffe98a"/></linearGradient></defs><rect x="12" y="12" width="108" height="160" rx="22" fill="#eaf1f4" stroke="#91a9b4" stroke-width="3"/><g clip-path="url(#foTankClip)"><rect class="fo-fill" x="12" y="172" width="108" height="0" fill="url(#foOil)"/><path d="M16 127H116" stroke="#e7a600" stroke-width="2"/><path d="M16 154H116" stroke="#e84a43" stroke-width="2"/></g><g fill="#31596a" font-size="11"><text x="125" y="17">18</text><text x="125" y="70">12</text><text x="125" y="123">6</text><text x="125" y="174">0</text></g></svg></div><hr style="border:0;border-top:1px solid #d6e5ea"><small class="fo-status" role="status">กำลังโหลดข้อมูล…</small><div style="display:flex;gap:20px;margin:10px 0"><div>Consumption<br><b class="fo-use">—</b></div><div>Receipt<br><b class="fo-receipt">—</b></div></div><button type="button" style="padding:6px 10px">รีเฟรช</button>';
+const pcu=document.getElementById('pcuCard');pcu.prepend(panel);panel.className='fuel-stock-card';const value=panel.querySelector('strong'),status=panel.querySelector('.fo-status'),button=panel.querySelector('button');let last=null;
 function refresh(){if(button.disabled)return;button.disabled=true;const cb='fuelStock_'+Date.now();const script=document.createElement('script');let timer;
 function done(){clearTimeout(timer);script.remove();delete window[cb];button.disabled=false}
 function fail(){done();status.textContent=last?'ข้อมูลเดิม ณ '+last.day+' · เชื่อมต่อไม่สำเร็จ':'ไม่สามารถอ่านข้อมูล Fuel Oil';}
-window[cb]=d=>{if(!d||!d.ok||!Number.isFinite(d.effectiveStock)||!/^\d{4}-\d{2}-\d{2}$/.test(d.day)){fail();return}done();last=d;value.textContent=d.effectiveStock.toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3});status.textContent='ข้อมูล ณ '+new Date(d.day+'T12:00:00+07:00').toLocaleDateString('th-TH',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',year:'numeric'})+' · อัปเดต '+new Date().toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok'})};
+window[cb]=d=>{if(!d||!d.ok||!Number.isFinite(d.effectiveStock)||!/^\d{4}-\d{2}-\d{2}$/.test(d.day)){fail();return}done();last=d;const pct=Math.max(0,Math.min(100,d.effectiveStock/18*100));panel.querySelector('.fo-percent').textContent=(d.effectiveStock/18*100).toFixed(1)+'%';panel.querySelector('progress').value=d.effectiveStock;const fill=panel.querySelector('.fo-fill');fill.setAttribute('y',172-1.6*pct);fill.setAttribute('height',1.6*pct);const change=panel.querySelector('.fo-change');change.textContent=Number.isFinite(d.change)?(d.change>=0?'▲ +':'▼ ')+d.change.toFixed(3)+' ML เทียบวันก่อน':'—';change.style.color=d.change<0?'#c64040':'#17834c';for(const [sel,num] of [['.fo-use',d.consumption],['.fo-receipt',d.receipt]])panel.querySelector(sel).textContent=Number.isFinite(num)?num.toFixed(3)+' ML':'—';value.textContent=d.effectiveStock.toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3});status.textContent='ข้อมูล ณ '+new Date(d.day+'T12:00:00+07:00').toLocaleDateString('th-TH',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',year:'numeric'})+' · อัปเดต '+new Date().toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok'})};
 script.onerror=fail;timer=setTimeout(fail,20000);script.src='https://script.google.com/macros/s/AKfycbzDvnbDYotfXf4_5FkYZ1WK0sy-BYOxPlgu594uu-NX9xM_ZUDfucU57kDMqdvk5mXF/exec?action=latestEffectiveStock&callback='+cb+'&_='+Date.now();document.head.append(script)}
 button.onclick=refresh;refresh();setInterval(refresh,300000);
 })();
-</script></html>
+</script><style>#pcuCard{position:relative;padding:12px 0 12px var(--pcu-left,650px);min-width:1400px;border:0;box-shadow:none}.pcu-graphic{margin-left:-44px;width:calc(100% + 44px);border:0;overflow:visible}.pcu-graphic svg{min-width:0;width:100%;height:400px}.pcu-card .pcu-title,.pcu-card .pcu-summary,.pcu-card .pcu-subtitle{padding-right:10px}#nativeTimeline{overflow-x:auto}.fuel-stock-card button{font-size:12px}</style></html>
