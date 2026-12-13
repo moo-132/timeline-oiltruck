@@ -46,6 +46,9 @@ const out=path.resolve('tests/pcu-browser.png'),pngFile=path.resolve('tests/pcu-
   assert.equal(await page.locator('img.tl-drop').count(),36);
   assert.equal(await page.locator('#tlBody tr td.tl-seq-cell[data-trip-label]').count(),0,'leftmost trip badges must be removed');
   assert.deepEqual((await page.locator('.tl-bar-rank').allTextContents()).map(Number).sort((a,b)=>a-b),Array.from({length:36},(_,i)=>i+1),'all original row sequences must appear at timeline bar starts');
+  const rankPositions=await page.locator('.tl-bar-rank').evaluateAll(items=>items.map(item=>({position:getComputedStyle(item).position,labelLeft:item.getBoundingClientRect().left,gateLeft:item.parentElement.getBoundingClientRect().left+parseFloat(item.style.left)/100*item.parentElement.getBoundingClientRect().width})));
+  assert(rankPositions.every(x=>x.position==='absolute'),'trip numbers must be absolutely positioned');
+  assert(rankPositions.every(x=>Math.abs(x.labelLeft-x.gateLeft)<20),'trip numbers must remain at Gate In, not inline at noon');
   // Calendar must visibly include both weekend columns and allow only dates from WebData.
   await page.locator('#tlCalendarButton').click();
   assert.equal(await page.locator('.tl-cal-weekday').count(),7);
