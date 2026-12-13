@@ -28,8 +28,9 @@ const out=path.resolve('tests/pcu-browser.png'),pngFile=path.resolve('tests/pcu-
   await page.goto(pathToFileURL(path.resolve('dist/index.html')).href,{waitUntil:'domcontentloaded'});
   await page.locator('#tlBody tr').first().waitFor({timeout:20000});
   assert.equal(await page.locator('#tlBody tr').count(),36);
-  assert.equal(await page.locator('#pcuCard .pcu-graphic rect').count(),12);
+  assert.equal(await page.locator('#pcuCard .pcu-bar-normal, #pcuCard .pcu-bar-over').count(),12);
   assert.equal(await page.locator('#tlBody tr .tl-volume-bar').count(),36,'one bar per trip');
+  assert.equal(await page.locator('.pcu-sheet > #fuelStockSlot').count(),1,'stock and chart share scrolling sheet');
   const volumes=await page.locator('#tlBody tr').evaluateAll(trs=>trs.map(tr=>({num:tr.cells[6].textContent.trim(),pct:parseFloat(tr.querySelector('.tl-volume-bar').style.width)})));
   assert(volumes.every(v=>Number.isFinite(v.pct)&&v.pct>=0&&v.pct<=100),'volume bar within 0–100%');
   assert(volumes.some(v=>v.pct===100),'max trip volume fills bar');
