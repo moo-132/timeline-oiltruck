@@ -484,7 +484,7 @@ async function exportReportPng(includePcu,button){
   const table=source.querySelector('.tl-table');
   const pcuSvg=includePcu?source.querySelector('.pcu-graphic svg'):null;
   if(document.fonts?.ready)await document.fonts.ready;
-  const captureWidth=Math.max(source.clientWidth,table?.scrollWidth||0,pcuSvg?.getBoundingClientRect().width||0,1500)+28;
+  const captureWidth=Math.max(source.clientWidth,table?.scrollWidth||0,1500)+28;
   closeCalendar();
   const canvas=await html2canvas(source,{
    backgroundColor:'#ffffff',scale:2,useCORS:true,logging:false,
@@ -503,7 +503,27 @@ async function exportReportPng(includePcu,button){
     const pcuGraphic=cloned.querySelector('.pcu-graphic');
     if(pcuGraphic){pcuGraphic.style.overflow='visible';pcuGraphic.style.width='100%'}
     const pcuSvg=cloned.querySelector('.pcu-graphic svg');
-    if(pcuSvg){pcuSvg.style.minWidth='0';pcuSvg.style.width='100%'}
+    if(pcuSvg&&pcuGraphic){
+     const card=cloned.querySelector('#pcuCard');
+     card.style.padding='12px 0';card.style.minWidth='0';card.style.width='100%';
+     pcuGraphic.style.margin='0';pcuGraphic.style.padding='0';pcuGraphic.style.border='0';pcuGraphic.style.boxSizing='border-box';pcuGraphic.style.overflow='visible';pcuGraphic.scrollLeft=0;
+     overflow.scrollLeft=0;
+     const axis=cloned.querySelector('#tlAxis');
+     const vb=pcuSvg.getAttribute('viewBox').split(/\s+/).map(Number);
+     const yAxis=pcuSvg.querySelector('.pcu-y-axis');
+     const left=Number(yAxis?.getAttribute('x1')||44);
+     const plot=axis.getBoundingClientRect();
+     const graphic=pcuGraphic.getBoundingClientRect();
+     const scale=plot.width/(vb[2]-left);
+     const svgWidth=vb[2]*scale;
+     pcuSvg.style.setProperty('width',svgWidth+'px','important');
+     pcuSvg.style.setProperty('min-width','0','important');
+     pcuSvg.style.setProperty('max-width','none','important');
+     pcuSvg.style.setProperty('margin-left',(plot.left-graphic.left-left*scale)+'px','important');
+     pcuSvg.style.setProperty('margin-right','0','important');
+     pcuSvg.style.display='block';
+     pcuSvg.setAttribute('preserveAspectRatio','none');
+    }
     // html2canvas may omit CSS repeating-linear-gradient on table cells.
     // Build actual hourly grid elements using the same positions as the X-axis ticks.
     const hourPositions=[...cloned.querySelectorAll('#tlAxis span')].map(tick=>tick.style.left).filter(Boolean);
