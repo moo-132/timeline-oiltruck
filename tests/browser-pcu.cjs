@@ -70,7 +70,7 @@ const out=path.resolve('tests/pcu-browser.png'),pngFile=path.resolve('tests/pcu-
   assert.equal(await page.locator('.tl-bar').count(),36);
   assert.equal(await page.locator('.tl-depot-duration').count(),0);
   const originalOrder=await page.locator('#tlBody tr td:nth-child(3)').allTextContents();
-  assert.equal(await page.locator('#tlTravelSortControls').isVisible(),true,'sorting controls must remain visible when checkbox is off');
+  assert.equal(await page.locator('#tlTravelSortControls').isVisible(),false,'legacy dropdown must be hidden');
   assert.equal(await page.locator('#tlOrderLabel').textContent(),'(เรียงตามเกณฑ์ที่เลือก · แสดงแยกเที่ยว)');
   const originalRowIdentity=await page.locator('#tlBody tr').evaluateAll(trs=>trs.map(tr=>({plate:tr.cells[2].textContent.trim(),gateIn:tr.cells[3].textContent.trim(),unloading:tr.cells[4].textContent.trim(),number:Number(tr.cells[0].textContent)})));
   assert.deepEqual(originalRowIdentity.map(r=>r.gateIn),[...originalRowIdentity.map(r=>r.gateIn)].sort(),'unchecked view must sort all rows by Gate In ascending');
@@ -149,13 +149,13 @@ const out=path.resolve('tests/pcu-browser.png'),pngFile=path.resolve('tests/pcu-
   assert(depotLabels.every(v=>/^\d+ ชม\. \d\d น\.$/.test(v)),'depot label must show hours and minutes');
   assert.equal((await page.locator('#pcuCard .pcu-bar-value').allTextContents())[0],'41.25');
   // Travel-only sorting controls retain plate groups and their combined bars.
-  assert.equal(await page.locator('#tlTravelSortControls').isVisible(),true);
+  assert.equal(await page.locator('#tlTravelSortControls').isVisible(),false);
   assert.equal(await page.locator('#tlTravelSortKey').inputValue(),'firstIn');
   assert.equal(await page.locator('#tlTravelSortDirection').inputValue(),'asc');
   for(const key of ['firstIn','secondIn','secondOut','unloading']){
-   await page.locator('#tlTravelSortKey').selectOption(key);
+   await page.locator('#tlTravelSortKey').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))},key);
    for(const direction of ['asc','desc']){
-    await page.locator('#tlTravelSortDirection').selectOption(direction);
+    await page.locator('#tlTravelSortDirection').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))},direction);
     const groupOrder=await page.locator('#tlBody tr').evaluateAll(trs=>{
      const groups=[],seen=new Set();
      for(const tr of trs){
@@ -188,26 +188,30 @@ const out=path.resolve('tests/pcu-browser.png'),pngFile=path.resolve('tests/pcu-
     assert(values.slice(available.length).every(v=>v===null),'missing second trip must always sort last');
    }
   }
-  await page.locator('#tlTravelSortKey').selectOption('firstIn');
-  await page.locator('#tlTravelSortDirection').selectOption('asc');
+  await page.locator('#tlTravelSortKey').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))},'firstIn');
+  await page.locator('#tlTravelSortDirection').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))},'asc');
   await page.locator('#tlShowTravel').uncheck();
   assert.equal(await page.locator('#tlOrderLabel').textContent(),'(เรียงตามเกณฑ์ที่เลือก · แสดงแยกเที่ยว)');
   assert.deepEqual(await page.locator('#tlBody tr td:nth-child(3)').allTextContents(),originalOrder,'unchecking restores Gate In chronological table');
   assert.equal(await page.locator('.tl-trip-segment').count(),0);
+  await page.locator('.tl-table th').nth(4).click();
+  assert.equal(await page.locator('.tl-table th').nth(4).getAttribute('aria-sort'),'ascending');
+  await page.locator('.tl-table th').nth(4).click();
+  assert.equal(await page.locator('.tl-table th').nth(4).getAttribute('aria-sort'),'descending');
   // Both directions of per-trip Unloading sorting work with the route checkbox off.
-  await page.locator('#tlTravelSortKey').selectOption('unloading');
+  await page.locator('#tlTravelSortKey').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))},'unloading');
   for(const direction of ['asc','desc']){
-   await page.locator('#tlTravelSortDirection').selectOption(direction);
+   await page.locator('#tlTravelSortDirection').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))},direction);
    const list=await page.locator('#tlBody tr td:nth-child(5)').allTextContents();
    assert.deepEqual(list,[...list].sort((a,b)=>direction==='asc'?a.localeCompare(b):b.localeCompare(a)),'unchecked Unloading order '+direction);
    assert.equal(await page.locator('#tlBody tr .tl-bar-rank').count(),36,'all trip labels remain on timeline after Unloading sort');
   }
-  await page.locator('#tlTravelSortDirection').selectOption('asc');
-  await page.locator('#tlTravelSortKey').selectOption('firstIn');
+  await page.locator('#tlTravelSortDirection').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))},'asc');
+  await page.locator('#tlTravelSortKey').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))},'firstIn');
   // Sorting must also work while travel overlays are disabled.
-  await page.locator('#tlTravelSortKey').selectOption('secondIn');
-  await page.locator('#tlTravelSortDirection').selectOption('desc');
-  assert.equal(await page.locator('#tlTravelSortControls').isVisible(),true);
+  await page.locator('#tlTravelSortKey').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))},'secondIn');
+  await page.locator('#tlTravelSortDirection').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))},'desc');
+  assert.equal(await page.locator('#tlTravelSortControls').isVisible(),false);
   assert.equal(await page.locator('.tl-trip-segment').count(),0);
   const uncheckedGroups=await page.locator('#tlBody tr').evaluateAll(trs=>{
     const groups=[];
@@ -223,8 +227,8 @@ const out=path.resolve('tests/pcu-browser.png'),pngFile=path.resolve('tests/pcu-
   const knownSecondIns=secondIns.filter(Boolean);
   assert.deepEqual(knownSecondIns,[...knownSecondIns].sort().reverse(),'unchecked mode should sort second-trip Gate In descending');
   assert(secondIns.slice(knownSecondIns.length).every(v=>v===null),'vehicles missing trip two remain last without overlay');
-  await page.locator('#tlTravelSortKey').selectOption('firstIn');
-  await page.locator('#tlTravelSortDirection').selectOption('asc');
+  await page.locator('#tlTravelSortKey').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))},'firstIn');
+  await page.locator('#tlTravelSortDirection').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))},'asc');
   assert.deepEqual(await page.locator('#tlBody tr td:nth-child(3)').allTextContents(),originalOrder,'returning to default restores chronological Gate In order');
   await page.locator('#tlShowTravel').check();
 
