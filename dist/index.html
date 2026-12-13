@@ -253,11 +253,12 @@ window.FuelSheet={load(){return new Promise((resolve,reject)=>{
    svg.append(svgElement('text',{x:cx,y:bottom+91,'text-anchor':'middle',class:'pcu-peak-line'},'สูงสุด '+item.time));
   });
   svg.append(svgElement('line',{x1:width,y1:top,x2:width,y2:bottom,stroke:'#d6e1eb','stroke-width':1}));
+  svg.append(svgElement('line',{x1:left,y1:top,x2:left,y2:bottom,stroke:'#31536e','stroke-width':2,class:'pcu-y-axis'}));
   const axis=svgElement('text',{x:18,y:20,class:'pcu-axis-label'},'PCU รวม SF 1.10');
   svg.append(axis);
   chart.append(svg);svg.setAttribute('preserveAspectRatio','none');
   const table=document.querySelector('.tl-table'), axisBox=document.getElementById('tlAxis'), scroller=table.closest('.tl-overflow');
-  function align(){const a=axisBox.getBoundingClientRect(),t=table.getBoundingClientRect(),h=host.getBoundingClientRect();const plotWidth=a.width;const labelWidth=plotWidth*left/(group*hours.length);chart.style.width='100%';svg.style.width=(plotWidth+labelWidth)+'px';svg.style.marginLeft=(a.left-t.left-labelWidth)+'px';chart.scrollLeft=scroller.scrollLeft;}
+  function align(){const a=axisBox.getBoundingClientRect(),t=table.getBoundingClientRect(),c=chart.getBoundingClientRect(),sc=scroller.getBoundingClientRect();const plotWidth=a.width;const labelWidth=plotWidth*left/(group*hours.length);chart.style.width='100%';svg.style.width=(plotWidth+labelWidth)+'px';svg.style.marginLeft=(a.left+scroller.scrollLeft-c.left-labelWidth)+'px';chart.scrollLeft=scroller.scrollLeft;}
   host.hidden=false;align();
   if(host._alignObserver)host._alignObserver.disconnect();
   host._alignObserver=new ResizeObserver(align);host._alignObserver.observe(table);host._alignObserver.observe(axisBox);
@@ -583,4 +584,4 @@ window[cb]=d=>{if(!d||!d.ok||!Number.isFinite(d.effectiveStock)||!/^\d{4}-\d{2}-
 script.onerror=fail;timer=setTimeout(fail,20000);script.src='https://script.google.com/macros/s/AKfycbzDvnbDYotfXf4_5FkYZ1WK0sy-BYOxPlgu594uu-NX9xM_ZUDfucU57kDMqdvk5mXF/exec?action=latestEffectiveStock&callback='+cb+'&_='+Date.now();document.head.append(script)}
 button.onclick=refresh;refresh();setInterval(refresh,300000);
 })();
-</script><style>#pcuCard{position:relative;padding:12px 0 12px var(--pcu-left,650px);min-width:1400px;border:0;box-shadow:none}.pcu-graphic{margin-left:-44px;width:calc(100% + 44px);border:0;overflow:visible}.pcu-graphic svg{min-width:0;width:100%;height:400px}.pcu-card .pcu-title,.pcu-card .pcu-summary,.pcu-card .pcu-subtitle{padding-right:10px}#nativeTimeline{overflow-x:auto}.fuel-stock-card button{font-size:12px}</style></html>
+</script><style>.tl-summary-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:12px;align-items:stretch;margin:12px 0 20px}.tl-summary-layout .tl-kpis{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}.tl-summary-layout .tl-kpi:last-child{grid-column:span 3}#fuelStockSlot{min-width:0;display:flex}#fuelStockSlot .fuel-stock-card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;min-width:0}#fuelStockSlot svg{max-height:145px}#pcuCard{padding:12px 0;border:0;box-shadow:none;min-width:0}.pcu-graphic{width:100%;border:0;overflow-x:auto;overflow-y:hidden;margin-left:0}.pcu-graphic svg{min-width:0;max-width:none;height:400px;display:block;flex:none}.fuel-stock-card button{font-size:12px}@media(max-width:760px){.tl-summary-layout{min-width:700px}.tl-summary-layout .tl-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}</style></html>
