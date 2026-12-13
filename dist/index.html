@@ -489,7 +489,7 @@ async function exportReportPng(includePcu,button){
   const canvas=await html2canvas(source,{
    backgroundColor:'#ffffff',scale:2,useCORS:true,logging:false,
    width:captureWidth,windowWidth:captureWidth,scrollX:0,scrollY:0,
-   onclone:clonedDocument=>{
+   onclone:async clonedDocument=>{
     const cloned=clonedDocument.getElementById('nativeTimeline');
     if(!includePcu){const slot=cloned.querySelector('#fuelStockSlot');if(slot){cloned.querySelector('.tl-summary-layout').append(slot);slot.style.position='static';slot.style.width='30%';}cloned.querySelector('#pcuCard')?.remove();}
     cloned.style.width=captureWidth+'px';cloned.style.maxWidth='none';cloned.style.margin='0';
@@ -524,6 +524,26 @@ async function exportReportPng(includePcu,button){
      pcuSvg.style.display='block';
      pcuSvg.setAttribute('preserveAspectRatio','none');
      const sheet=cloned.querySelector('.pcu-sheet');if(sheet){sheet.style.width=(plot.right-graphic.left)+'px';sheet.style.overflow='visible';}const slot=cloned.querySelector('#fuelStockSlot');if(slot){slot.style.width=Math.max(0,plot.left-graphic.left-left*scale-12)+'px';slot.style.display='flex';slot.style.visibility='visible';slot.style.overflow='visible';}
+    }
+    // Rasterize the chart at its exact export dimensions to prevent SVG intrinsic sizing in html2canvas.
+    if(pcuSvg&&pcuGraphic){
+     const sheet=cloned.querySelector('.pcu-sheet'),axis=cloned.querySelector('#tlAxis');
+     const plot=axis.getBoundingClientRect(),base=sheet.getBoundingClientRect();
+     const vb=pcuSvg.getAttribute('viewBox').split(/\s+/).map(Number);
+     const left=Number(pcuSvg.querySelector('.pcu-y-axis').getAttribute('x1'));
+     const w=plot.width*vb[2]/(vb[2]-left),h=400,offset=plot.left-base.left-left*w/vb[2];
+     const copy=pcuSvg.cloneNode(true);
+     copy.setAttribute('xmlns','http://www.w3.org/2000/svg');
+     copy.setAttribute('width',String(w));copy.setAttribute('height',String(h));copy.setAttribute('preserveAspectRatio','none');
+     copy.removeAttribute('style');
+     const originals=[pcuSvg,...pcuSvg.querySelectorAll('*')],copies=[copy,...copy.querySelectorAll('*')];
+     originals.forEach((node,i)=>{const css=clonedDocument.defaultView.getComputedStyle(node);for(const prop of ['fill','stroke','stroke-width','stroke-dasharray','font-family','font-size','font-weight','opacity','text-anchor'])copies[i].style.setProperty(prop,css.getPropertyValue(prop));});
+     const data='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy));
+     const img=clonedDocument.createElement('img');img.src=data;await img.decode();
+     const cv=clonedDocument.createElement('canvas');cv.width=Math.ceil(w*2);cv.height=h*2;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+     img.src=cv.toDataURL('image/png');await img.decode();
+     Object.assign(img.style,{position:'absolute',left:offset+'px',top:'0',width:w+'px',height:h+'px',maxWidth:'none',margin:'0',display:'block'});
+     img.className='pcu-export-raster';pcuSvg.replaceWith(img);
     }
     // html2canvas may omit CSS repeating-linear-gradient on table cells.
     // Build actual hourly grid elements using the same positions as the X-axis ticks.
