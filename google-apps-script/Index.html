@@ -115,6 +115,10 @@
 .tl-volume-cell .tl-volume-bar.purple{background:#9672cd}
 .tl-volume-cell .tl-volume-label{position:relative;z-index:1;color:#152536;text-shadow:0 1px 0 #ffffff55}
 @media print{.tl-volume-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Pin each trip sequence to its Gate In along the horizontal timeline. */
+.tl-table td.tl-chart .tl-bar-rank{position:absolute;top:0;transform:translateX(-50%);z-index:9;display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:15px;padding:0 3px;border:1px solid #a5bdd5;border-radius:5px;background:#fff;color:#173c63;font:700 10px/1 'Sarabun',Tahoma,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 1px 2px #12345322}
+.tl-table td.tl-combined-chart .tl-bar-rank{top:0}
 </style><script>(function(root){
 const normalize=s=>String(s||'').normalize('NFKC').trim().toUpperCase().replace(/[\s‐‑–—-]/g,'');
 const time=s=>/^([01]\d|2[0-3]):[0-5]\d$/.test(s)?Number(s.slice(0,2))*60+Number(s.slice(3)):NaN;
