@@ -25,7 +25,7 @@ const out=path.resolve('tests/pcu-browser.png'),pngFile=path.resolve('tests/pcu-
    rows.unshift({c:[{v:'2026-11-18'},{v:'TEST-ONLY'},{v:'สงขลา'},{v:'12:00'},{v:'13:00'},{v:1},{v:'12:00'},{v:42000},{v:1},{v:'ยืนยันทะเบียนแล้ว'}]});
    return route.fulfill({status:200,contentType:'application/javascript',body:callback+'('+JSON.stringify({status:'ok',table:{rows}})+');'});
   });
-  await page.route(/script\\.google\\.com\\/macros\\/s\\/.*action=oilTruckSummary/,route=>{
+  await page.route(url=>url.href.includes('action=oilTruckSummary'),route=>{
    const url=new URL(route.request().url()),callback=url.searchParams.get('callback');
    if(!/^[A-Za-z_$][A-Za-z0-9_$]{0,80}$/.test(callback||''))throw Error('Missing Fuel Oil callback');
    const trend=Array.from({length:30},(_,i)=>({day:'2026-11-'+String(i+1).padStart(2,'0'),stock:11-i*.12,receipt:i%3?1:0,consumption:0.8}));
