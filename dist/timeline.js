@@ -1,6 +1,6 @@
 (async()=>{
 const host=document.getElementById('nativeTimeline');
-host.innerHTML=`<div class="tl-title"><span class="truck">▰</span><div><h1>บันทึกการรับน้ำมันดีเซล โรงไฟฟ้าจะนะ</h1><p>โรงไฟฟ้าจะนะ จ.สงขลา ｜ เลือกวันที่จาก Google Sheets ｜ ป้อม 1</p></div></div><div class="tl-tools"><div class="tl-tools-left"><label class="tl-date-wrap" title="เลือกวันที่"><svg class="tl-calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><select id="tlDateSelect" class="tl-date-select" aria-label="เลือกวันที่ข้อมูลใน Google Sheets" hidden></select><button type="button" id="tlCalendarButton" class="tl-calendar-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="tlCalendarPanel">เลือกวันที่ ▾</button></label><div id="tlCalendarPanel" class="tl-calendar-panel" role="dialog" aria-label="เลือกวันที่จากปฏิทิน" hidden><div class="tl-cal-head"><button type="button" id="tlCalPrev" aria-label="เดือนก่อน">‹</button><strong id="tlCalMonth"></strong><button type="button" id="tlCalNext" aria-label="เดือนถัดไป">›</button></div><div id="tlCalGrid" class="tl-cal-grid"></div><div class="tl-cal-hint">วันที่มีข้อมูลเลือกได้ · วันเสาร์–อาทิตย์แสดงสีแยก</div></div></div><div class="tl-tools-right"><button id="tlRefresh" class="tl-icon-btn" title="รีเฟรชจาก Google Sheets" aria-label="รีเฟรชจาก Google Sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.8 9a7 7 0 0 1 12.5-2L20 12M4 12l1.7 5A7 7 0 0 0 18.2 15"/></svg></button><button id="tlExportPng" class="tl-icon-btn" title="บันทึกภาพ PNG" aria-label="บันทึกภาพ PNG"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 16l4-4 3 3 3-4 3 5"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></button><button id="tlExportTimelinePng" class="tl-icon-btn tl-export-timeline-btn" title="บันทึก PNG เฉพาะ Timeline (ไม่รวมกราฟ PCU)" aria-label="บันทึก PNG เฉพาะ Timeline ไม่รวม PCU"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 9h12M6 13h12M6 17h8"/></svg><span>PNG Timeline</span></button><button id="tlPrint" class="tl-icon-btn" title="พิมพ์กราฟ" aria-label="พิมพ์กราฟ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7zM17 11h1"/></svg></button><a id="tlOpenSheet" class="tl-icon-btn" href="https://docs.google.com/spreadsheets/d/1kaAYhEhTywYQEKrhFIqJDrcs4Zav0BhP97cl_sZ6Als/edit#gid=2062218599" target="_blank" rel="noopener noreferrer" title="เปิด Google Sheets" aria-label="เปิด Google Sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg></a></div></div><div class="tl-travel-controls"><label class="tl-travel-toggle"><input type="checkbox" id="tlShowTravel"><span>แสดงเส้นทางไป–กลับและเติมน้ำมันที่คลัง</span></label><span class="tl-travel-help" id="tlTravelHelp">ขามา / ขากลับ 60 นาที · ช่วงเติมที่คลังคำนวณจากเวลาระหว่างเที่ยว (ประมาณ)</span><div id="tlTravelSortControls" class="tl-travel-sort-controls"><label>เรียงรถตาม <select id="tlTravelSortKey" aria-label="เกณฑ์เรียงกลุ่มรถ"><option value="firstIn">Gate In เที่ยวแรก</option><option value="secondIn">Gate In เที่ยว 2</option><option value="secondOut">Gate Out เที่ยว 2</option><option value="unloading">เวลา Unloading</option></select></label><label>ลำดับ <select id="tlTravelSortDirection" aria-label="ทิศทางเรียงกลุ่มรถ"><option value="asc">ก่อนไปหลัง</option><option value="desc">หลังไปก่อน</option></select></label></div></div><p id="tlNote" class="muted">กำลังอ่าน Google Sheets…</p><div id="tlKpis" class="tl-kpis"></div><div class="tl-overflow"><table class="tl-table"><thead><tr><th>ลำดับ<br><small id="tlOrderLabel">(ตามเวลา Unloading)</small></th><th>รอบที่</th><th>เลขทะเบียนรถ</th><th>เวลาเข้า</th><th>เวลา Unloading</th><th>เวลาออก</th><th>ปริมาณรับ<br><small>(ลิตร @86°F)</small></th><th class="tl-chart-head">ช่วงเวลาปฏิบัติงาน (เวลาเข้า – ออก ในโรงไฟฟ้า)<div id="tlAxis"></div></th></tr></thead><tbody id="tlBody"></tbody></table></div><div class="tl-legend"><b>สัญลักษณ์</b><span><i class="tl-swatch purple"></i>รถที่วิ่ง 3 รอบในวันเดียว</span><span><i class="tl-swatch teal"></i>รถที่วิ่ง 2 รอบในวันเดียว</span><span><i class="tl-swatch orange"></i>รถที่วิ่ง 1 รอบในวันเดียว</span><span>💧 เวลา Unloading (รับน้ำมันลงถัง)</span><span class="tl-travel-legend" hidden><i class="tl-swatch tl-swatch-in"></i>วิ่งมาจากคลัง 60 นาที</span><span class="tl-travel-legend" hidden><i class="tl-swatch tl-swatch-out"></i>กลับคลัง 60 นาที</span><span class="tl-travel-legend" hidden><i class="tl-swatch tl-swatch-depot"></i>ช่วงเติมที่คลัง (ประมาณ)</span><span id="tlReviewLegend" hidden>⚠ ลายมือต้องยืนยัน</span></div><section id="pcuCard" class="pcu-card" aria-label="กราฟปริมาณรถบรรทุกน้ำมันบนถนนสูงสุดรายชั่วโมง" hidden><h2 class="pcu-title">ปริมาณรถบรรทุกน้ำมันบนถนนสูงสุดรายชั่วโมง (PCU)</h2><p class="pcu-subtitle">คำนวณรถพร้อมกันสูงสุดทุก 1 นาที · เวลาเดินทางขามาและขากลับ 60 นาที · รถบรรทุก 2.5 PCU/คัน · Safety Factor 1.10</p><div class="pcu-summary" aria-live="polite"></div><div class="pcu-graphic"></div><div class="pcu-hour-detail" aria-live="polite"></div><div class="pcu-legend"><span><i class="pcu-key pcu-key-normal"></i>ไม่เกินเกณฑ์</span><span><i class="pcu-key pcu-key-high"></i>มากกว่า 38 PCU</span><span><i class="pcu-key pcu-key-limit"></i>เส้นอ้างอิง 38 PCU</span></div><p class="pcu-footnote">แสดงจำนวนรถพร้อมกันสูงสุดที่แปลงเป็น PCU ไม่ใช่อัตราการไหลของจราจร (PCU/ชั่วโมง) และเส้น 38 PCU เป็นค่าอ้างอิงเพื่อบริหารรถ ไม่ใช่เกณฑ์ตัดสิน EIA โดยตรง</p></section>`;
+host.innerHTML=`<div class="tl-title"><span class="truck">▰</span><div><h1>บันทึกการรับน้ำมันดีเซล โรงไฟฟ้าจะนะ</h1><p>โรงไฟฟ้าจะนะ จ.สงขลา ｜ เลือกวันที่จาก Google Sheets ｜ ป้อม 1</p></div></div><div class="tl-tools"><div class="tl-tools-left"><label class="tl-date-wrap" title="เลือกวันที่"><svg class="tl-calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><select id="tlDateSelect" class="tl-date-select" aria-label="เลือกวันที่ข้อมูลใน Google Sheets" hidden></select><button type="button" id="tlCalendarButton" class="tl-calendar-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="tlCalendarPanel">เลือกวันที่ ▾</button></label><div id="tlCalendarPanel" class="tl-calendar-panel" role="dialog" aria-label="เลือกวันที่จากปฏิทิน" hidden><div class="tl-cal-head"><button type="button" id="tlCalPrev" aria-label="เดือนก่อน">‹</button><strong id="tlCalMonth"></strong><button type="button" id="tlCalNext" aria-label="เดือนถัดไป">›</button></div><div id="tlCalGrid" class="tl-cal-grid"></div><div class="tl-cal-hint">วันที่มีข้อมูลเลือกได้ · วันเสาร์–อาทิตย์แสดงสีแยก</div></div></div><div class="tl-tools-right"><button id="tlRefresh" class="tl-icon-btn" title="รีเฟรชจาก Google Sheets" aria-label="รีเฟรชจาก Google Sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.8 9a7 7 0 0 1 12.5-2L20 12M4 12l1.7 5A7 7 0 0 0 18.2 15"/></svg></button><button id="tlExportPng" class="tl-icon-btn" title="บันทึกภาพ PNG" aria-label="บันทึกภาพ PNG"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 16l4-4 3 3 3-4 3 5"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></button><button id="tlExportTimelinePng" class="tl-icon-btn tl-export-timeline-btn" title="บันทึก PNG เฉพาะ Timeline (ไม่รวมกราฟ PCU)" aria-label="บันทึก PNG เฉพาะ Timeline ไม่รวม PCU"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 9h12M6 13h12M6 17h8"/></svg><span>PNG Timeline</span></button><button id="tlPrint" class="tl-icon-btn" title="พิมพ์กราฟ" aria-label="พิมพ์กราฟ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7zM17 11h1"/></svg></button><a id="tlOpenSheet" class="tl-icon-btn" href="https://docs.google.com/spreadsheets/d/1kaAYhEhTywYQEKrhFIqJDrcs4Zav0BhP97cl_sZ6Als/edit#gid=2062218599" target="_blank" rel="noopener noreferrer" title="เปิด Google Sheets" aria-label="เปิด Google Sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg></a></div></div><div class="tl-travel-controls"><label class="tl-travel-toggle"><input type="checkbox" id="tlShowTravel"><span>แสดงเส้นทางไป–กลับและเติมน้ำมันที่คลัง</span></label><span class="tl-travel-help" id="tlTravelHelp">ขามา / ขากลับ 60 นาที · ช่วงเติมที่คลังคำนวณจากเวลาระหว่างเที่ยว (ประมาณ)</span><div id="tlTravelSortControls" class="tl-travel-sort-controls"><label>เรียงรถตาม <select id="tlTravelSortKey" aria-label="เกณฑ์เรียงกลุ่มรถ"><option value="firstIn">Gate In เที่ยวแรก</option><option value="secondIn">Gate In เที่ยว 2</option><option value="secondOut">Gate Out เที่ยว 2</option><option value="unloading">เวลา Unloading</option></select></label><label>ลำดับ <select id="tlTravelSortDirection" aria-label="ทิศทางเรียงกลุ่มรถ"><option value="asc">ก่อนไปหลัง</option><option value="desc">หลังไปก่อน</option></select></label></div></div><p id="tlNote" class="muted">กำลังอ่าน Google Sheets…</p><div id="tlKpis" class="tl-kpis"></div><div class="tl-overflow"><table class="tl-table"><thead><tr><th>ลำดับ<br><small id="tlOrderLabel">(ตามเวลา Unloading)</small></th><th>รอบที่</th><th>เลขทะเบียนรถ</th><th>เวลาเข้า</th><th>เวลา Unloading</th><th>เวลาออก</th><th>ปริมาณรับ<br><small>(ลิตร @86°F)</small></th><th class="tl-chart-head">ช่วงเวลาปฏิบัติงาน (เวลาเข้า – ออก ในโรงไฟฟ้า)<div id="tlAxis"></div></th></tr></thead><tbody id="tlBody"></tbody></table></div><div class="tl-legend"><b>สัญลักษณ์</b><span><i class="tl-swatch purple"></i>รถที่วิ่ง 3 รอบในวันเดียว</span><span><i class="tl-swatch teal"></i>รถที่วิ่ง 2 รอบในวันเดียว</span><span><i class="tl-swatch orange"></i>รถที่วิ่ง 1 รอบในวันเดียว</span><span>💧 เวลา Unloading (รับน้ำมันลงถัง)</span><span class="tl-travel-legend" hidden><i class="tl-swatch tl-swatch-in"></i>วิ่งมาจากคลัง 60 นาที</span><span class="tl-travel-legend" hidden><i class="tl-swatch tl-swatch-out"></i>กลับคลัง 60 นาที</span><span class="tl-travel-legend" hidden><i class="tl-swatch tl-swatch-depot"></i>ช่วงเติมที่คลัง (ประมาณ)</span><span id="tlReviewLegend" hidden>⚠ ลายมือต้องยืนยัน</span></div><section id="pcuCard" class="pcu-card" aria-label="กราฟปริมาณรถบรรทุกน้ำมันบนถนนสูงสุดรายชั่วโมง" hidden><h2 class="pcu-title">ปริมาณรถบรรทุกน้ำมันบนถนนสูงสุดรายชั่วโมง (PCU)</h2><p class="pcu-subtitle">คำนวณรถพร้อมกันสูงสุดทุก 1 นาที · เวลาเดินทางขามาและขากลับ 60 นาที · รถบรรทุก 2.5 PCU/คัน · Safety Factor 1.10</p><div class="pcu-summary" aria-live="polite"></div><div class="pcu-graphic"></div><div class="pcu-hour-detail" aria-live="polite"></div><div class="pcu-legend"><span><i class="pcu-key pcu-key-normal"></i>ไม่เกินเกณฑ์</span><span><i class="pcu-key pcu-key-high"></i>มากกว่า 38 PCU</span><span><i class="pcu-key pcu-key-limit"></i>เส้นอ้างอิง 38 PCU</span></div><p class="pcu-footnote">แสดงจำนวนรถพร้อมกันสูงสุดที่แปลงเป็น PCU ไม่ใช่อัตราการไหลของจราจร (PCU/ชั่วโมง) และเส้น 38 PCU เป็นค่าอ้างอิงเพื่อบริหารรถ ไม่ใช่เกณฑ์ตัดสิน EIA โดยตรง</p></section><section class="fo-panel" id="foSummary" aria-label="สรุปการรับน้ำมันจากระบบ Fuel Oil"><div class="fo-head"><div><span class="fo-eyebrow">FUEL OIL · LIVE DATA</span><h2>สรุปการรับน้ำมันและแนวโน้มเชื้อเพลิง</h2></div><span class="fo-source" id="foSource">กำลังเชื่อมต่อ Fuel Oil…</span></div><div id="foContent" class="fo-content"><p class="fo-status">กำลังโหลดข้อมูลล่าสุดจาก Fuel Oil…</p></div></section>`;
 const minutes=s=>{if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(s||''))throw Error('เวลาต้องเป็น HH:mm');return +s.slice(0,2)*60 + +s.slice(3)};
 
 // Use a raster oil-drop marker so full-report PNG exports retain every marker.
@@ -216,7 +216,7 @@ async function exportReportPng(includePcu,button){
    width:captureWidth,windowWidth:captureWidth,scrollX:0,scrollY:0,
    onclone:clonedDocument=>{
     const cloned=clonedDocument.getElementById('nativeTimeline');
-    if(!includePcu)cloned.querySelector('#pcuCard')?.remove();
+    if(!includePcu){cloned.querySelector('#pcuCard')?.remove();cloned.querySelector('#foSummary')?.remove();}
     cloned.style.width=captureWidth+'px';cloned.style.maxWidth='none';cloned.style.margin='0';
     for(const selector of ['.tl-tools','#tlNote']){
      const element=cloned.querySelector(selector);if(element)element.style.display='none';
@@ -295,5 +295,106 @@ for(const id of ['tlTravelSortKey','tlTravelSortDirection']){
 
 function showDay(){if(select.value){calButton.textContent=localDate(select.value).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'})+' ▾';calYear=+select.value.slice(0,4);calMonth=+select.value.slice(5,7)-1;if(!calPanel.hidden)drawCalendar()}const chosen=sheetRows.filter(r=>r.date===select.value);render(chosen,'อ่านจาก Google Sheets · '+new Date().toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok'})+' น.'+(chosen.some(r=>r.reviewRequired)?' · ⚠ มีรายการที่ต้องยืนยันทะเบียน':''));host.querySelector('.tl-title p').textContent='โรงไฟฟ้าจะนะ จ.สงขลา ｜ วันที่ '+new Date(select.value+'T12:00:00+07:00').toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Bangkok'})+' ｜ ป้อม 1';}
 async function refreshSheet(){refresh.disabled=true;document.getElementById('tlNote').textContent='กำลังอ่าน Google Sheets…';try{const result=await window.FuelSheet.load();const days=[...new Set(result.map(r=>r.date))].sort();if(!days.length)throw Error('ชีตยังไม่มีรายการรถ');const previous=select.value;sheetRows=result;select.replaceChildren(...days.map(day=>{const o=document.createElement('option');o.value=day;o.textContent=day;return o}));select.value=days.includes(previous)?previous:days.at(-1);showDay()}catch(e){document.getElementById('tlNote').textContent='อ่านชีตไม่สำเร็จ: '+e.message+(sheetRows.length?' · กราฟที่เห็นเป็นข้อมูลจากการโหลดครั้งก่อน':'')}finally{refresh.disabled=false}}
-select.onchange=showDay;refresh.onclick=refreshSheet;await refreshSheet();
+select.onchange=showDay;refresh.onclick=()=>{refreshSheet();refreshFuelSummary()};await refreshSheet();
+
+/* Fuel Oil summary is a read-only feed from the existing CHN Fuel Oil Apps Script.
+   A failed request never interrupts the Timeline, PCU chart or PNG export. */
+const fuelSummaryUrl='https://script.google.com/macros/s/AKfycbzDvnbDYotfXf4_5FkYZ1WK0sy-BYOxPlgu594uu-NX9xM_ZUDfucU57kDMqdvk5mXF/exec';
+function loadFuelSummary(){
+ return new Promise((resolve,reject)=>{
+  const callback='chnOilSummary_'+Date.now()+'_'+Math.floor(Math.random()*1e5);
+  const script=document.createElement('script');let timer;
+  function done(){clearTimeout(timer);script.remove();delete window[callback]}
+  window[callback]=data=>{done();if(!data||data.ok!==true)reject(Error('Fuel Oil ไม่ส่งข้อมูลสรุป'));else resolve(data)};
+  script.onerror=()=>{done();reject(Error('ไม่สามารถเชื่อมต่อ Fuel Oil ได้'))};
+  timer=setTimeout(()=>{done();reject(Error('หมดเวลารอข้อมูล Fuel Oil'))},18000);
+  script.src=fuelSummaryUrl+'?action=oilTruckSummary&callback='+callback+'&_='+Date.now();
+  document.head.append(script);
+ });
+}
+function renderFuelSummary(data){
+ const host=document.getElementById('foContent'),source=document.getElementById('foSource');
+ const number=value=>Number.isFinite(Number(value))?Number(value).toLocaleString('th-TH',{minimumFractionDigits:3,maximumFractionDigits:3}):'—';
+ const text=(tag,cls,value)=>{const node=document.createElement(tag);if(cls)node.className=cls;node.textContent=String(value);return node};
+ const date=iso=>{if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(iso)))return String(iso||'—');const [y,m,d]=iso.split('-');return d+'/'+m+'/'+String(Number(y)+543).slice(-2)};
+ source.textContent='ข้อมูลจริง ณ '+date(data.day)+' · effchn0/fuel-oil-web';
+ const lots=Array.isArray(data.lots)?data.lots:[];
+ const trend=(Array.isArray(data.trend)?data.trend:[]).filter(p=>/^\\d{4}-\\d{2}-\\d{2}$/.test(String(p.day)));
+ const main=text('div','fo-lot-card','');main.textContent='';
+ const title=text('div','fo-card-heading','สรุปการรับน้ำมันตามสัญญา');main.append(title);
+ const tiles=document.createElement('div');tiles.className='fo-metrics';
+ for(const [caption,value,cls] of [['รับแล้วรวม',data.receivedTotal,'received'],['คงเหลือตามสัญญา',data.remainingTotal,'remaining'],['รวมตามสัญญา',data.targetTotal,'target']]){
+  const box=text('div','fo-metric '+cls,'');box.append(text('small','',caption),text('strong','',number(value)+' ML'));tiles.append(box)
+ }
+ main.append(tiles);
+ const pct=Number(data.targetTotal)>0?Math.min(100,Number(data.receivedTotal)/Number(data.targetTotal)*100):0;
+ const progress=text('div','fo-progress','');const fill=text('span','','');fill.style.width=pct.toFixed(2)+'%';progress.append(fill);
+ main.append(progress,text('div','fo-pct','รับแล้ว '+pct.toFixed(1)+'% ของสัญญา'));
+ const grid=document.createElement('div');grid.className='fo-lots';
+ const head=text('div','fo-lot-row fo-lot-label','');for(const t of ['Lot / ช่วงรับน้ำมัน','รับจริง','คงเหลือ','สัญญา'])head.append(text('span','',t));grid.append(head);
+ for(const lot of lots){
+  const row=text('div','fo-lot-row','');const label=text('span','fo-lot-name','');label.append(text('b','',lot.lotNo),text('small','',date(lot.startDate)+' – '+date(lot.endDate)));row.append(label);
+  const target=Number(lot.target)||0,receipt=Number(lot.received)||0,remaining=Number(lot.remaining)||0;
+  for(const [value,kind] of [[receipt,'received'],[remaining,'remaining'],[target,'target']]){
+   const cell=text('span','fo-lot-cell '+kind,'');const bar=text('i','fo-heat','');
+   bar.style.width=(target>0?Math.min(100,value/target*100):0).toFixed(2)+'%';
+   cell.append(bar,text('b','',number(value)));row.append(cell);
+  }
+  grid.append(row);
+ }
+ if(!lots.length)grid.append(text('p','fo-status','ไม่มีข้อมูล Lot จาก Fuel Oil'));
+ main.append(grid);
+ const right=text('div','fo-right','');const panel=text('div','fo-chart-card','');panel.append(text('div','fo-card-heading','Effective Stock / Consumption / Receipts'));
+ const legend=text('div','fo-chart-legend','');for(const [label,color] of [['Effective Stock','stock'],['Consumption','use'],['Receipts','receipt']])legend.append(text('span',color,'● '+label));panel.append(legend);
+ const svgHost=text('div','fo-chart-host','');panel.append(svgHost);
+ const status=text('div','fo-chart-note','');
+ panel.append(status);
+ const makeChart=(period)=>{
+  const shown=period===0?trend:trend.slice(-period);
+  svgHost.replaceChildren();
+  if(!shown.length){svgHost.append(text('p','fo-status','ยังไม่มีข้อมูลกราฟแนวโน้ม'));return}
+  const ns='http://www.w3.org/2000/svg';
+  const S=(tag,attr={})=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attr))el.setAttribute(k,String(v));return el};
+  const W=940,H=290,L=46,R=46,T=22,B=48,pw=W-L-R,ph=H-T-B;
+  const valid=shown.filter(p=>Number.isFinite(Number(p.stock))&&p.stock!==null);
+  const maxStock=Math.max(18,...valid.map(p=>Number(p.stock)))*1.05;
+  const maxFlow=Math.max(1.6,...shown.map(p=>Math.max(Number(p.receipt)||0,Number(p.consumption)||0)))*1.12;
+  const x=i=>L+(shown.length<=1?pw/2:i*pw/(shown.length-1));
+  const ys=v=>T+ph*(1-Math.max(0,Number(v))/maxStock);
+  const yf=v=>T+ph*(1-Math.max(0,Number(v))/maxFlow);
+  const svg=S('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'กราฟแนวโน้ม Stock, Consumption และ Receipts'});
+  const ticks=4;for(let i=0;i<=ticks;i++){let y=T+i*ph/ticks;svg.append(S('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'#e7edf5','stroke-width':1}));const txt=S('text',{x:L-8,y:y+4,'text-anchor':'end',class:'fo-axis'});txt.textContent=(maxStock*(1-i/ticks)).toFixed(0);svg.append(txt)}
+  for(const [limit,color] of [[5,'#d9aa33'],[2,'#e06b74']]){let y=ys(limit);svg.append(S('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:color,'stroke-dasharray':'5 5','stroke-width':1.2,opacity:.75}))}
+  const barwidth=Math.min(9,Math.max(2,pw/Math.max(25,shown.length)/3));
+  const stockParts=[];
+  shown.forEach((p,i)=>{
+   const xx=x(i),actual=Number(p.stock),hasStock=p.stock!==null&&p.stock!==undefined&&Number.isFinite(actual);
+   for(const [val,offset,color] of [[Number(p.consumption)||0,-barwidth/2,'#20aa98'],[Number(p.receipt)||0,barwidth/2,'#f4a72c']]){
+    const y=yf(val),rect=S('rect',{x:xx+offset-barwidth/2,y,width:barwidth,height:Math.max(0,T+ph-y),rx:1,fill:color,opacity:.75});
+    const title=S('title');title.textContent=p.day+' · '+(color==='#20aa98'?'ใช้':'รับ')+' '+number(val)+' ML';rect.append(title);svg.append(rect);
+   }
+   if(hasStock)stockParts.push((i===0||shown[i-1].stock===null?'M':'L')+xx.toFixed(1)+' '+ys(actual).toFixed(1));
+   if(hasStock&&(i===shown.length-1||i%Math.max(1,Math.floor(shown.length/12))===0)){let c=S('circle',{cx:xx,cy:ys(actual),r:2.3,fill:'#1773c8'});const title=S('title');title.textContent=p.day+' · Stock '+number(actual)+' ML';c.append(title);svg.append(c)}
+  });
+  svg.append(S('path',{d:stockParts.join(' '),fill:'none',stroke:'#1773c8','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  const step=Math.max(1,Math.ceil(shown.length/8));
+  shown.forEach((p,i)=>{if(i%step!==0&&i!==shown.length-1)return;const tick=S('text',{x:x(i),y:H-18,'text-anchor':'middle',class:'fo-axis'});tick.textContent=date(p.day).slice(0,5);svg.append(tick)});
+  svgHost.append(svg);
+  status.textContent='Stock หน่วย ML (แกนซ้าย) · ใช้/รับ ML ต่อวัน (แกนขวา) · '+date(shown[0].day)+' – '+date(shown[shown.length-1].day)+(data.gapDetected?' · ข้อมูล Stock ขาดช่วง':'');
+ };
+ const choices=text('div','fo-chart-period','');for(const [label,days] of [['30 วัน',30],['60 วัน',60],['ทั้งหมด',0]]){const btn=text('button','',''+label);btn.type='button';if(days===30)btn.classList.add('active');btn.onclick=()=>{choices.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');makeChart(days)};choices.append(btn)}panel.querySelector('.fo-card-heading').append(choices);makeChart(30);right.append(panel);
+ const snapshot=text('div','fo-snapshot','');snapshot.append(text('div','fo-card-heading','สถานะล่าสุด · '+date(data.day)));
+ for(const [label,value,unit,kind] of [['Effective Stock',data.stock,'ML','stock'],['รับวันนี้',data.receipt,'ML','receipt'],['ใช้วันนี้',data.consumption,'ML','use']]){
+  const stat=text('div','fo-snapshot-stat '+kind,'');stat.append(text('span','',label),text('strong','',number(value)+' '+unit));snapshot.append(stat);
+ }
+ right.append(snapshot);
+ host.replaceChildren(main,right);
+}
+async function refreshFuelSummary(){
+ const source=document.getElementById('foSource'),area=document.getElementById('foContent');
+ try{const data=await loadFuelSummary();renderFuelSummary(data)}
+ catch(err){source.textContent='ไม่สามารถเชื่อมต่อ Fuel Oil';area.replaceChildren();const msg=document.createElement('p');msg.className='fo-status fo-error';msg.textContent='ยังโหลดข้อมูล Fuel Oil ไม่สำเร็จ · '+err.message;const a=document.createElement('a');a.href='https://effchn-jda.web.app/';a.target='_blank';a.rel='noopener noreferrer';a.textContent='เปิดระบบ Fuel Oil';area.append(msg,a)}
+}
+refreshFuelSummary();
+
 })();
