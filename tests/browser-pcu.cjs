@@ -31,6 +31,11 @@ const out=path.resolve('tests/pcu-browser.png'),pngFile=path.resolve('tests/pcu-
    const trend=Array.from({length:30},(_,i)=>({day:'2026-11-'+String(i+1).padStart(2,'0'),stock:11-i*.12,receipt:i%3?1:0,consumption:0.8}));
    return route.fulfill({status:200,contentType:'application/javascript',body:callback+'('+JSON.stringify({ok:true,source:'effchn0/fuel-oil-web',day:'2026-11-30',stock:7.52,receipt:1,consumption:.8,receivedTotal:65.5,remainingTotal:8.6,targetTotal:74.1,lots:[{lotNo:'Lot 1',startDate:'2026-09-30',endDate:'2026-10-08',target:32,received:32,remaining:0},{lotNo:'Lot 2',startDate:'2026-10-09',endDate:'2026-11-26',target:42.1,received:33.5,remaining:8.6}],trend})+');'});
   });
+  await page.route(url=>url.href.includes('action=latestEffectiveStock'),route=>{
+   const callback=new URL(route.request().url()).searchParams.get('callback');
+   if(!/^[A-Za-z_$][A-Za-z0-9_$]{0,80}$/.test(callback||''))throw Error('Missing stock callback');
+   return route.fulfill({status:200,contentType:'application/javascript',body:callback+'('+JSON.stringify({ok:true,day:'2026-11-30',effectiveStock:10.898,change:.216,consumption:.883,receipt:1.1})+');'});
+  });
   await page.goto(pathToFileURL(path.resolve('dist/index.html')).href,{waitUntil:'domcontentloaded'});
   await page.locator('#tlBody tr').first().waitFor({timeout:20000});
   assert.equal(await page.locator('#tlBody tr').count(),36);
@@ -43,6 +48,10 @@ const out=path.resolve('tests/pcu-browser.png'),pngFile=path.resolve('tests/pcu-
   assert.equal(await page.locator('#pcuCard .pcu-bar-normal, #pcuCard .pcu-bar-over').count(),12);
   assert.equal(await page.locator('#tlBody tr .tl-volume-bar').count(),36,'one bar per trip');
   assert.equal(await page.locator('.pcu-sheet > #fuelStockSlot').count(),1,'stock and chart share scrolling sheet');
+  await page.locator('#fuelStockSlot .fo-percent').filter({hasText:'60.5%'}).waitFor({timeout:10000});
+  assert.equal(await page.locator('#fuelStockSlot .fuel-stock-card svg').count(),1,'original tank SVG restored');
+  assert.equal(await page.locator('#fuelStockSlot .fo-fill').count(),1,'tank water-fill curve must render');
+  assert((await page.locator('#fuelStockSlot .fuel-stock-card').textContent()).includes('10.898'),'live Effective Stock appears beside tank');
   const volumes=await page.locator('#tlBody tr').evaluateAll(trs=>trs.map(tr=>({num:tr.cells[6].textContent.trim(),pct:parseFloat(tr.querySelector('.tl-volume-bar').style.width)})));
   assert(volumes.every(v=>Number.isFinite(v.pct)&&v.pct>=0&&v.pct<=100),'volume bar within 0–100%');
   assert(volumes.some(v=>v.pct===100),'max trip volume fills bar');
