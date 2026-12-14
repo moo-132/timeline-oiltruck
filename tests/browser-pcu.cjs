@@ -25,9 +25,21 @@ const out=path.resolve('tests/pcu-browser.png'),pngFile=path.resolve('tests/pcu-
    rows.unshift({c:[{v:'2026-11-18'},{v:'TEST-ONLY'},{v:'สงขลา'},{v:'12:00'},{v:'13:00'},{v:1},{v:'12:00'},{v:42000},{v:1},{v:'ยืนยันทะเบียนแล้ว'}]});
    return route.fulfill({status:200,contentType:'application/javascript',body:callback+'('+JSON.stringify({status:'ok',table:{rows}})+');'});
   });
+  await page.route(/script\\.google\\.com\\/macros\\/s\\/.*action=oilTruckSummary/,route=>{
+   const url=new URL(route.request().url()),callback=url.searchParams.get('callback');
+   if(!/^[A-Za-z_$][A-Za-z0-9_$]{0,80}$/.test(callback||''))throw Error('Missing Fuel Oil callback');
+   const trend=Array.from({length:30},(_,i)=>({day:'2026-11-'+String(i+1).padStart(2,'0'),stock:11-i*.12,receipt:i%3?1:0,consumption:0.8}));
+   return route.fulfill({status:200,contentType:'application/javascript',body:callback+'('+JSON.stringify({ok:true,source:'effchn0/fuel-oil-web',day:'2026-11-30',stock:7.52,receipt:1,consumption:.8,receivedTotal:65.5,remainingTotal:8.6,targetTotal:74.1,lots:[{lotNo:'Lot 1',startDate:'2026-09-30',endDate:'2026-10-08',target:32,received:32,remaining:0},{lotNo:'Lot 2',startDate:'2026-10-09',endDate:'2026-11-26',target:42.1,received:33.5,remaining:8.6}],trend})+');'});
+  });
   await page.goto(pathToFileURL(path.resolve('dist/index.html')).href,{waitUntil:'domcontentloaded'});
   await page.locator('#tlBody tr').first().waitFor({timeout:20000});
   assert.equal(await page.locator('#tlBody tr').count(),36);
+  await page.locator('#foSummary .fo-lot-row:not(.fo-lot-label)').first().waitFor({timeout:20000});
+  assert.equal(await page.locator('#foSummary .fo-lot-row:not(.fo-lot-label)').count(),2,'receipts render from connected Fuel Oil data');
+  assert.equal(await page.locator('#foSummary .fo-chart-host svg').count(),1,'live stock and flow chart renders');
+  assert.equal(await page.locator('#foSummary .fo-snapshot-stat').count(),3,'latest stock, receipt and use are shown');
+  assert((await page.locator('#foSummary').textContent()).includes('65.500'),'fuel totals come from mocked live feed');
+
   assert.equal(await page.locator('#pcuCard .pcu-bar-normal, #pcuCard .pcu-bar-over').count(),12);
   assert.equal(await page.locator('#tlBody tr .tl-volume-bar').count(),36,'one bar per trip');
   assert.equal(await page.locator('.pcu-sheet > #fuelStockSlot').count(),1,'stock and chart share scrolling sheet');
