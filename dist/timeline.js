@@ -316,10 +316,10 @@ function renderFuelSummary(data){
  const host=document.getElementById('foContent'),source=document.getElementById('foSource');
  const number=value=>Number.isFinite(Number(value))?Number(value).toLocaleString('th-TH',{minimumFractionDigits:3,maximumFractionDigits:3}):'—';
  const text=(tag,cls,value)=>{const node=document.createElement(tag);if(cls)node.className=cls;node.textContent=String(value);return node};
- const date=iso=>{if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(iso)))return String(iso||'—');const [y,m,d]=iso.split('-');return d+'/'+m+'/'+String(Number(y)+543).slice(-2)};
+ const date=iso=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(String(iso)))return String(iso||'—');const [y,m,d]=iso.split('-');return d+'/'+m+'/'+String(Number(y)+543).slice(-2)};
  source.textContent='ข้อมูลจริง ณ '+date(data.day)+' · effchn0/fuel-oil-web';
  const lots=Array.isArray(data.lots)?data.lots:[];
- const trend=(Array.isArray(data.trend)?data.trend:[]).filter(p=>/^\\d{4}-\\d{2}-\\d{2}$/.test(String(p.day)));
+ const trend=(Array.isArray(data.trend)?data.trend:[]).filter(p=>/^\d{4}-\d{2}-\d{2}$/.test(String(p.day)));
  const main=text('div','fo-lot-card','');main.textContent='';
  const title=text('div','fo-card-heading','สรุปการรับน้ำมันตามสัญญา');main.append(title);
  const tiles=document.createElement('div');tiles.className='fo-metrics';
