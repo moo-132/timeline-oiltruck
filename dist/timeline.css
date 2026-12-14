@@ -116,3 +116,35 @@
 /* Pin each trip sequence to its Gate In along the horizontal timeline. */
 .tl-table td.tl-chart .tl-bar-rank{position:absolute;top:0;transform:translateX(-50%);z-index:9;display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:15px;padding:0 3px;border:1px solid #a5bdd5;border-radius:5px;background:#fff;color:#173c63;font:700 10px/1 'Sarabun',Tahoma,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 1px 2px #12345322}
 .tl-table td.tl-combined-chart .tl-bar-rank{top:0}
+
+/* Fuel Oil live summary below PCU — two-column editorial dashboard. */
+.fo-panel{margin-top:18px;padding:18px 20px 20px;border:1px solid #dce7f1;border-radius:17px;background:#f8fbff;color:#153956;font-family:'Sarabun',Tahoma,system-ui,sans-serif;box-shadow:0 3px 14px #1234530c}
+.fo-head{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-bottom:13px}
+.fo-head h2{margin:2px 0 0;font-size:20px;font-weight:800;color:#133d61}.fo-eyebrow{font:800 10px 'Sarabun',sans-serif;letter-spacing:1.6px;color:#3286bd}
+.fo-source{font-size:11px;color:#66829a;white-space:nowrap}.fo-content{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:14px;align-items:stretch}
+.fo-lot-card,.fo-chart-card,.fo-snapshot{border:1px solid #e0e9f3;border-radius:13px;background:#fff;padding:14px;min-width:0;box-shadow:0 1px 6px #1a4c7310}
+.fo-card-heading{font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#214763}
+.fo-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.fo-metric{padding:9px 8px;border-radius:9px;border:1px solid #e1eaf1;background:#f7fbfc}
+.fo-metric small{display:block;color:#6e8395;font-size:10px;white-space:normal}.fo-metric strong{display:block;color:#1c8d82;font-size:clamp(15px,1.45vw,22px);white-space:nowrap;margin-top:4px}
+.fo-metric.remaining strong{color:#b57c26}.fo-metric.target strong{color:#8267b6}
+.fo-progress{height:7px;background:#e5edf4;border-radius:20px;overflow:hidden}.fo-progress span{display:block;height:100%;background:linear-gradient(90deg,#199d89,#836bcc);border-radius:20px}
+.fo-pct{text-align:right;font-size:11px;color:#59738a;margin-top:4px}
+.fo-lots{margin-top:13px}.fo-lot-row{display:grid;grid-template-columns:minmax(125px,1.2fr) repeat(3,minmax(65px,1fr));align-items:center;gap:5px;border-bottom:1px solid #e7edf3;padding:7px 0}
+.fo-lot-row.fo-lot-label{color:#688198;font-size:10px;font-weight:700;padding:5px 0}.fo-lot-row.fo-lot-label span:not(:first-child){text-align:center}
+.fo-lot-name{min-width:0}.fo-lot-name b{display:block;font-size:12px;color:#23577b}.fo-lot-name small{display:block;color:#8295a5;font-size:10px}
+.fo-lot-cell{position:relative;isolation:isolate;overflow:hidden;text-align:center;border:1px solid #e5ebf3;background:#f7f9fc;border-radius:7px;min-height:30px;display:flex;align-items:center;justify-content:center}
+.fo-lot-cell .fo-heat{position:absolute;z-index:-1;left:0;top:0;bottom:0;background:#27a59747;border-radius:6px}.fo-lot-cell.remaining .fo-heat{background:#e6b44b55}.fo-lot-cell.target .fo-heat{background:#9179ca45}
+.fo-lot-cell b{font-size:12px;font-variant-numeric:tabular-nums;color:#214763}
+.fo-right{display:grid;grid-template-rows:auto auto;gap:10px;min-width:0}.fo-chart-card{min-width:0}
+.fo-chart-legend{display:flex;gap:14px;margin-top:7px;font-size:11px}.fo-chart-legend .stock{color:#1876c7}.fo-chart-legend .use{color:#1b9d8d}.fo-chart-legend .receipt{color:#df9c22}
+.fo-chart-host{margin-top:6px;width:100%}.fo-chart-host svg{display:block;width:100%;height:auto;min-height:150px}.fo-axis{font:500 12px 'Sarabun',Tahoma,sans-serif;fill:#71889e}
+.fo-chart-note{font-size:10px;color:#8294a4;line-height:1.5}.fo-chart-period{display:flex;gap:3px}.fo-chart-period button{font:700 10px 'Sarabun',sans-serif;color:#527c9b;background:#f1f5fa;border:1px solid #e0eaf2;border-radius:6px;padding:4px 6px}
+.fo-chart-period button.active{color:#fff;background:#1c6ea4;border-color:#1c6ea4}
+.fo-snapshot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center;padding:10px 13px}.fo-snapshot>.fo-card-heading{grid-column:1/-1;font-size:13px}
+.fo-snapshot-stat{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;padding:6px 8px;border-radius:8px;background:#f1f7fd}
+.fo-snapshot-stat span{font-size:11px;color:#64839b}.fo-snapshot-stat strong{font-size:15px;color:#1978bf;white-space:nowrap}
+.fo-snapshot-stat.receipt strong{color:#cf922d}.fo-snapshot-stat.use strong{color:#179585}
+.fo-status{grid-column:1/-1;padding:14px;color:#7590a7;font-size:13px}.fo-error{color:#bb615f}
+@media(max-width:900px){.fo-content{grid-template-columns:1fr}.fo-source{white-space:normal;text-align:right}.fo-metric strong{font-size:19px}}
+@media(max-width:520px){.fo-panel{padding:12px}.fo-head h2{font-size:17px}.fo-head{align-items:flex-start}.fo-metrics{gap:4px}.fo-metric{padding:7px 5px}.fo-metric strong{font-size:14px}.fo-lot-row{grid-template-columns:minmax(95px,1.1fr) repeat(3,minmax(55px,1fr));gap:3px}.fo-lot-cell b{font-size:10px}.fo-chart-period{flex-wrap:wrap}}
+@media print{.fo-panel,.fo-lot-card,.fo-chart-card,.fo-snapshot{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
