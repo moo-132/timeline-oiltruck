@@ -10,7 +10,7 @@
 .pcu-card[hidden]{display:none}.pcu-title{font-size:clamp(18px,1.5vw,25px);font-weight:750;margin:0 0 6px;color:#0c335b;line-height:1.5}
 .pcu-subtitle{color:#667f96;font-size:13px;line-height:1.7;margin:0 0 8px}.pcu-summary{font-size:14px;font-weight:650;margin:12px 0 0;color:#275376}
 .pcu-graphic{overflow-x:auto;overflow-y:hidden;width:100%;margin-top:12px;border:1px solid #e7eef6;border-radius:13px;background:#fff}
-.pcu-sheet > svg{display:block;min-width:1060px;width:100%;height:auto;font-family:'Sarabun','Noto Sans Thai',Tahoma,system-ui,sans-serif}
+.pcu-graphic svg{display:block;min-width:1060px;width:100%;height:auto;font-family:'Sarabun','Noto Sans Thai',Tahoma,system-ui,sans-serif}
 .pcu-bar-normal{fill:#308ee3;stroke:#1c73c5;stroke-width:.6;cursor:help}.pcu-bar-over{fill:#df4d59;stroke:#c52e3e;stroke-width:.6;cursor:help}
 .pcu-bar-value{fill:#1c3e62;font-size:17px;font-weight:750}.pcu-y-label,.pcu-x-label{fill:#53708b;font-size:15px;font-weight:600}
 .pcu-count-line{fill:#3e6384;font-size:13px;font-weight:600}.pcu-total-line{fill:#0f395f;font-size:16px;font-weight:750}.pcu-peak-line{fill:#8195a8;font-size:12px}
@@ -19,8 +19,8 @@
 .pcu-legend{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin:12px 0 0;color:#506c84;font-size:13px}
 .pcu-key{width:20px;height:10px;border-radius:5px;display:inline-block;margin-right:6px;vertical-align:middle}.pcu-key-normal{background:#308ee3}.pcu-key-high{background:#df4d59}.pcu-key-limit{height:0;border-top:2px dashed #d93642;border-radius:0}
 .pcu-footnote{margin:12px 0 0;font-size:12px;color:#74869a;line-height:1.7}
-@media(max-width:700px){.pcu-card{padding:14px;margin-top:18px}.pcu-sheet > svg{min-width:1050px}.pcu-title{font-size:18px}}
-@media print{.pcu-card{break-inside:avoid;page-break-inside:avoid}.pcu-graphic{overflow:visible}.pcu-sheet > svg{min-width:0}}
+@media(max-width:700px){.pcu-card{padding:14px;margin-top:18px}.pcu-graphic svg{min-width:1050px}.pcu-title{font-size:18px}}
+@media print{.pcu-card{break-inside:avoid;page-break-inside:avoid}.pcu-graphic{overflow:visible}.pcu-graphic svg{min-width:0}}
 
 
 /* Calendar: weeks explicitly include Sunday and Saturday, with disabled no-data days. */
@@ -119,6 +119,38 @@
 /* Pin each trip sequence to its Gate In along the horizontal timeline. */
 .tl-table td.tl-chart .tl-bar-rank{position:absolute;top:0;transform:translateX(-50%);z-index:9;display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:15px;padding:0 3px;border:1px solid #a5bdd5;border-radius:5px;background:#fff;color:#173c63;font:700 10px/1 'Sarabun',Tahoma,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 1px 2px #12345322}
 .tl-table td.tl-combined-chart .tl-bar-rank{top:0}
+
+/* Fuel Oil live summary below PCU — two-column editorial dashboard. */
+.fo-panel{margin-top:18px;padding:18px 20px 20px;border:1px solid #dce7f1;border-radius:17px;background:#f8fbff;color:#153956;font-family:'Sarabun',Tahoma,system-ui,sans-serif;box-shadow:0 3px 14px #1234530c}
+.fo-head{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-bottom:13px}
+.fo-head h2{margin:2px 0 0;font-size:20px;font-weight:800;color:#133d61}.fo-eyebrow{font:800 10px 'Sarabun',sans-serif;letter-spacing:1.6px;color:#3286bd}
+.fo-source{font-size:11px;color:#66829a;white-space:nowrap}.fo-content{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:14px;align-items:stretch}
+.fo-lot-card,.fo-chart-card,.fo-snapshot{border:1px solid #e0e9f3;border-radius:13px;background:#fff;padding:14px;min-width:0;box-shadow:0 1px 6px #1a4c7310}
+.fo-card-heading{font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#214763}
+.fo-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.fo-metric{padding:9px 8px;border-radius:9px;border:1px solid #e1eaf1;background:#f7fbfc}
+.fo-metric small{display:block;color:#6e8395;font-size:10px;white-space:normal}.fo-metric strong{display:block;color:#1c8d82;font-size:clamp(15px,1.45vw,22px);white-space:nowrap;margin-top:4px}
+.fo-metric.remaining strong{color:#b57c26}.fo-metric.target strong{color:#8267b6}
+.fo-progress{height:7px;background:#e5edf4;border-radius:20px;overflow:hidden}.fo-progress span{display:block;height:100%;background:linear-gradient(90deg,#199d89,#836bcc);border-radius:20px}
+.fo-pct{text-align:right;font-size:11px;color:#59738a;margin-top:4px}
+.fo-lots{margin-top:13px}.fo-lot-row{display:grid;grid-template-columns:minmax(125px,1.2fr) repeat(3,minmax(65px,1fr));align-items:center;gap:5px;border-bottom:1px solid #e7edf3;padding:7px 0}
+.fo-lot-row.fo-lot-label{color:#688198;font-size:10px;font-weight:700;padding:5px 0}.fo-lot-row.fo-lot-label span:not(:first-child){text-align:center}
+.fo-lot-name{min-width:0}.fo-lot-name b{display:block;font-size:12px;color:#23577b}.fo-lot-name small{display:block;color:#8295a5;font-size:10px}
+.fo-lot-cell{position:relative;isolation:isolate;overflow:hidden;text-align:center;border:1px solid #e5ebf3;background:#f7f9fc;border-radius:7px;min-height:30px;display:flex;align-items:center;justify-content:center}
+.fo-lot-cell .fo-heat{position:absolute;z-index:-1;left:0;top:0;bottom:0;background:#27a59747;border-radius:6px}.fo-lot-cell.remaining .fo-heat{background:#e6b44b55}.fo-lot-cell.target .fo-heat{background:#9179ca45}
+.fo-lot-cell b{font-size:12px;font-variant-numeric:tabular-nums;color:#214763}
+.fo-right{display:grid;grid-template-rows:auto auto;gap:10px;min-width:0}.fo-chart-card{min-width:0}
+.fo-chart-legend{display:flex;gap:14px;margin-top:7px;font-size:11px}.fo-chart-legend .stock{color:#1876c7}.fo-chart-legend .use{color:#1b9d8d}.fo-chart-legend .receipt{color:#df9c22}
+.fo-chart-host{margin-top:6px;width:100%}.fo-chart-host svg{display:block;width:100%;height:auto;min-height:150px}.fo-axis{font:500 12px 'Sarabun',Tahoma,sans-serif;fill:#71889e}
+.fo-chart-note{font-size:10px;color:#8294a4;line-height:1.5}.fo-chart-period{display:flex;gap:3px}.fo-chart-period button{font:700 10px 'Sarabun',sans-serif;color:#527c9b;background:#f1f5fa;border:1px solid #e0eaf2;border-radius:6px;padding:4px 6px}
+.fo-chart-period button.active{color:#fff;background:#1c6ea4;border-color:#1c6ea4}
+.fo-snapshot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center;padding:10px 13px}.fo-snapshot>.fo-card-heading{grid-column:1/-1;font-size:13px}
+.fo-snapshot-stat{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;padding:6px 8px;border-radius:8px;background:#f1f7fd}
+.fo-snapshot-stat span{font-size:11px;color:#64839b}.fo-snapshot-stat strong{font-size:15px;color:#1978bf;white-space:nowrap}
+.fo-snapshot-stat.receipt strong{color:#cf922d}.fo-snapshot-stat.use strong{color:#179585}
+.fo-status{grid-column:1/-1;padding:14px;color:#7590a7;font-size:13px}.fo-error{color:#bb615f}
+@media(max-width:900px){.fo-content{grid-template-columns:1fr}.fo-source{white-space:normal;text-align:right}.fo-metric strong{font-size:19px}}
+@media(max-width:520px){.fo-panel{padding:12px}.fo-head h2{font-size:17px}.fo-head{align-items:flex-start}.fo-metrics{gap:4px}.fo-metric{padding:7px 5px}.fo-metric strong{font-size:14px}.fo-lot-row{grid-template-columns:minmax(95px,1.1fr) repeat(3,minmax(55px,1fr));gap:3px}.fo-lot-cell b{font-size:10px}.fo-chart-period{flex-wrap:wrap}}
+@media print{.fo-panel,.fo-lot-card,.fo-chart-card,.fo-snapshot{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style><script>(function(root){
 const normalize=s=>String(s||'').normalize('NFKC').trim().toUpperCase().replace(/[\s‐‑–—-]/g,'');
 const time=s=>/^([01]\d|2[0-3]):[0-5]\d$/.test(s)?Number(s.slice(0,2))*60+Number(s.slice(3)):NaN;
@@ -616,19 +648,405 @@ function showDay(){if(select.value){calButton.textContent=localDate(select.value
 async function refreshSheet(){refresh.disabled=true;document.getElementById('tlNote').textContent='กำลังอ่าน Google Sheets…';try{const result=await window.FuelSheet.load();const days=[...new Set(result.map(r=>r.date))].sort();if(!days.length)throw Error('ชีตยังไม่มีรายการรถ');const previous=select.value;sheetRows=result;select.replaceChildren(...days.map(day=>{const o=document.createElement('option');o.value=day;o.textContent=day;return o}));select.value=days.includes(previous)?previous:days.at(-1);showDay()}catch(e){document.getElementById('tlNote').textContent='อ่านชีตไม่สำเร็จ: '+e.message+(sheetRows.length?' · กราฟที่เห็นเป็นข้อมูลจากการโหลดครั้งก่อน':'')}finally{refresh.disabled=false}}
 const sortSelect=document.getElementById('tlTravelSortKey'),sortDirection=document.getElementById('tlTravelSortDirection');for(const key of ['order','round','plate','out','volume'])sortSelect.add(new Option(key,key));document.querySelectorAll('.tl-table th:not(.tl-chart-head)').forEach((th,i)=>{const key=['order','round','plate','firstIn','unloading','out','volume'][i];th.tabIndex=0;th.style.cursor='pointer';const activate=()=>{sortDirection.value=sortSelect.value===key&&sortDirection.value==='asc'?'desc':'asc';sortSelect.value=key;document.querySelectorAll('.tl-table th').forEach(h=>h.removeAttribute('aria-sort'));th.setAttribute('aria-sort',sortDirection.value==='asc'?'ascending':'descending');showDay()};th.onclick=activate;th.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}}});document.querySelectorAll('.tl-table th')[3].setAttribute('aria-sort','ascending');select.onchange=showDay;refresh.onclick=refreshSheet;await refreshSheet();
 })();
-</script><script>
-(function(){
-const panel=document.createElement('section');panel.style.cssText='padding:12px;border:1px solid #c4dce5;border-top:4px solid #0785a7;border-radius:16px;background:#f5fbfd;color:#07516b';
-panel.innerHTML='<h2 style="margin:0 0 12px;font-size:20px">Effective Stock (ML.)</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center"><div><small class="fo-actual-date">—</small><strong style="font-size:48px;line-height:1.05">—</strong><div class="fo-change">—</div><progress max="18" value="0" style="width:100%;accent-color:#e8ae00"></progress><small>18 ML</small><div class="fo-actual-flow"><div>Consumption<br><b class="fo-use">—</b></div><div>Receipt<br><b class="fo-receipt">—</b></div></div></div><svg viewBox="0 0 160 190" style="width:100%;max-height:220px"><defs><clipPath id="foTankClip"><rect x="12" y="12" width="108" height="160" rx="22"/></clipPath><linearGradient id="foOil"><stop stop-color="#ffdb52"/><stop offset=".5" stop-color="#ffbd00"/><stop offset="1" stop-color="#ffe98a"/></linearGradient></defs><rect x="12" y="12" width="108" height="160" rx="22" fill="#eaf1f4" stroke="#91a9b4" stroke-width="3"/><g clip-path="url(#foTankClip)"><path class="fo-fill" d="M12 172H120V172H12Z" fill="url(#foOil)"/><path class="fo-wave" fill="none" stroke="#ffe77a" stroke-width="2.5"/><path d="M16 127H116" stroke="#e7a600" stroke-width="2"/><path d="M16 154H116" stroke="#e84a43" stroke-width="2"/></g><text class="fo-percent" x="66" y="151" text-anchor="middle" font-size="19" font-weight="bold" fill="#604500">—</text><g fill="#31596a" font-size="11"><text x="125" y="17">18</text><text x="125" y="70">12</text><text x="125" y="123">6</text><text x="125" y="174">0</text></g></svg></div><div class="fo-forecast" hidden><div class="fo-forecast-date"></div><b class="fo-forecast-value"></b><div class="fo-forecast-change"></div><div class="fo-forecast-detail"></div></div><small class="fo-status" role="status" hidden>กำลังโหลดข้อมูล…</small><button type="button" hidden>รีเฟรช</button>';
-document.getElementById('fuelStockSlot').append(panel);panel.className='fuel-stock-card';const value=panel.querySelector('strong'),status=panel.querySelector('.fo-status'),button=panel.querySelector('button');let last=null;
-function forecast(){const box=panel.querySelector('.fo-forecast'),t=window.timelineStockInput,d=last;box.hidden=true;if(!d||!t||!t.complete||!Number.isFinite(d.consumption))return;const next=new Date(d.day+'T00:00:00Z');next.setUTCDate(next.getUTCDate()+1);if(next.toISOString().slice(0,10)!==t.day)return;const f=d.effectiveStock+t.receipt-d.consumption;box.querySelector('.fo-forecast-date').textContent='คาดการณ์ '+new Date(t.day+'T12:00:00+07:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit',timeZone:'Asia/Bangkok'});box.querySelector('.fo-forecast-value').textContent=f.toFixed(3)+' ML';const delta=t.receipt-d.consumption,change=box.querySelector('.fo-forecast-change');change.textContent=(delta>=0?'▲ +':'▼ ')+delta.toFixed(3)+' ML เทียบวันก่อน';change.style.color=delta>=0?'#176747':'#b33b36';box.querySelector('.fo-forecast-detail').textContent='รับ '+t.receipt.toFixed(3)+' − ใช้ '+d.consumption.toFixed(3)+' ML (อิงวันก่อน)';box.hidden=false;}
-window.addEventListener('timeline-stock-update',forecast);
-function refresh(){if(button.disabled)return;button.disabled=true;const cb='fuelStock_'+Date.now();const script=document.createElement('script');let timer;
-function done(){clearTimeout(timer);script.remove();delete window[cb];button.disabled=false}
-function fail(){done();status.textContent=last?'ข้อมูลเดิม ณ '+last.day+' · เชื่อมต่อไม่สำเร็จ':'ไม่สามารถอ่านข้อมูล Fuel Oil';}
-window[cb]=d=>{if(!d||!d.ok||!Number.isFinite(d.effectiveStock)||!/^\d{4}-\d{2}-\d{2}$/.test(d.day)){fail();return}done();last=d;const pct=Math.max(0,Math.min(100,d.effectiveStock/18*100));panel.querySelector('.fo-percent').textContent=(d.effectiveStock/18*100).toFixed(1)+'%';panel.querySelector('.fo-percent').setAttribute('y',String(172-Math.max(14,80*pct/100)));panel.querySelector('.fo-actual-date').textContent='ข้อมูล ณ '+new Date(d.day+'T12:00:00+07:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit',timeZone:'Asia/Bangkok'});panel.querySelector('progress').value=d.effectiveStock;const fill=panel.querySelector('.fo-fill');const y=172-1.6*pct,amp=Math.min(2.2,1.6*pct,160-1.6*pct);const wave=Array.from({length:97},(_,i)=>(i?'L':'M')+(12+108*i/96).toFixed(2)+' '+(y-amp*Math.sin(8*Math.PI*i/96)).toFixed(2)).join(' ');fill.setAttribute('d',wave+' V172 H12 Z');panel.querySelector('.fo-wave').setAttribute('d',wave);const change=panel.querySelector('.fo-change');change.textContent=Number.isFinite(d.change)?(d.change>=0?'▲ +':'▼ ')+d.change.toFixed(3)+' ML เทียบวันก่อน':'—';change.style.color=d.change<0?'#c64040':'#17834c';for(const [sel,num] of [['.fo-use',d.consumption],['.fo-receipt',d.receipt]])panel.querySelector(sel).textContent=Number.isFinite(num)?num.toFixed(3)+' ML':'—';value.textContent=d.effectiveStock.toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3});status.textContent='อัปเดต '+new Date().toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok'});forecast()};
-script.onerror=fail;timer=setTimeout(fail,20000);script.src='https://script.google.com/macros/s/AKfycbzDvnbDYotfXf4_5FkYZ1WK0sy-BYOxPlgu594uu-NX9xM_ZUDfucU57kDMqdvk5mXF/exec?action=latestEffectiveStock&callback='+cb+'&_='+Date.now();document.head.append(script)}
-button.onclick=refresh;refresh();setInterval(refresh,300000);
+</script><script>(async()=>{
+const host=document.getElementById('nativeTimeline');
+host.innerHTML=`<div class="tl-title"><span class="truck">▰</span><div><h1>บันทึกการรับน้ำมันดีเซล โรงไฟฟ้าจะนะ</h1><p>โรงไฟฟ้าจะนะ จ.สงขลา ｜ เลือกวันที่จาก Google Sheets ｜ ป้อม 1</p></div></div><div class="tl-tools"><div class="tl-tools-left"><label class="tl-date-wrap" title="เลือกวันที่"><svg class="tl-calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><select id="tlDateSelect" class="tl-date-select" aria-label="เลือกวันที่ข้อมูลใน Google Sheets" hidden></select><button type="button" id="tlCalendarButton" class="tl-calendar-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="tlCalendarPanel">เลือกวันที่ ▾</button></label><div id="tlCalendarPanel" class="tl-calendar-panel" role="dialog" aria-label="เลือกวันที่จากปฏิทิน" hidden><div class="tl-cal-head"><button type="button" id="tlCalPrev" aria-label="เดือนก่อน">‹</button><strong id="tlCalMonth"></strong><button type="button" id="tlCalNext" aria-label="เดือนถัดไป">›</button></div><div id="tlCalGrid" class="tl-cal-grid"></div><div class="tl-cal-hint">วันที่มีข้อมูลเลือกได้ · วันเสาร์–อาทิตย์แสดงสีแยก</div></div></div><div class="tl-tools-right"><button id="tlRefresh" class="tl-icon-btn" title="รีเฟรชจาก Google Sheets" aria-label="รีเฟรชจาก Google Sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.8 9a7 7 0 0 1 12.5-2L20 12M4 12l1.7 5A7 7 0 0 0 18.2 15"/></svg></button><button id="tlExportPng" class="tl-icon-btn" title="บันทึกภาพ PNG" aria-label="บันทึกภาพ PNG"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 16l4-4 3 3 3-4 3 5"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></button><button id="tlExportTimelinePng" class="tl-icon-btn tl-export-timeline-btn" title="บันทึก PNG เฉพาะ Timeline (ไม่รวมกราฟ PCU)" aria-label="บันทึก PNG เฉพาะ Timeline ไม่รวม PCU"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 9h12M6 13h12M6 17h8"/></svg><span>PNG Timeline</span></button><button id="tlPrint" class="tl-icon-btn" title="พิมพ์กราฟ" aria-label="พิมพ์กราฟ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7zM17 11h1"/></svg></button><a id="tlOpenSheet" class="tl-icon-btn" href="https://docs.google.com/spreadsheets/d/1kaAYhEhTywYQEKrhFIqJDrcs4Zav0BhP97cl_sZ6Als/edit#gid=2062218599" target="_blank" rel="noopener noreferrer" title="เปิด Google Sheets" aria-label="เปิด Google Sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg></a></div></div><div class="tl-travel-controls"><label class="tl-travel-toggle"><input type="checkbox" id="tlShowTravel"><span>แสดงเส้นทางไป–กลับและเติมน้ำมันที่คลัง</span></label><span class="tl-travel-help" id="tlTravelHelp">ขามา / ขากลับ 60 นาที · ช่วงเติมที่คลังคำนวณจากเวลาระหว่างเที่ยว (ประมาณ)</span><div id="tlTravelSortControls" class="tl-travel-sort-controls"><label>เรียงรถตาม <select id="tlTravelSortKey" aria-label="เกณฑ์เรียงกลุ่มรถ"><option value="firstIn">Gate In เที่ยวแรก</option><option value="secondIn">Gate In เที่ยว 2</option><option value="secondOut">Gate Out เที่ยว 2</option><option value="unloading">เวลา Unloading</option></select></label><label>ลำดับ <select id="tlTravelSortDirection" aria-label="ทิศทางเรียงกลุ่มรถ"><option value="asc">ก่อนไปหลัง</option><option value="desc">หลังไปก่อน</option></select></label></div></div><p id="tlNote" class="muted">กำลังอ่าน Google Sheets…</p><div id="tlKpis" class="tl-kpis"></div><div class="tl-overflow"><table class="tl-table"><thead><tr><th>ลำดับ<br><small id="tlOrderLabel">(ตามเวลา Unloading)</small></th><th>รอบที่</th><th>เลขทะเบียนรถ</th><th>เวลาเข้า</th><th>เวลา Unloading</th><th>เวลาออก</th><th>ปริมาณรับ<br><small>(ลิตร @86°F)</small></th><th class="tl-chart-head">ช่วงเวลาปฏิบัติงาน (เวลาเข้า – ออก ในโรงไฟฟ้า)<div id="tlAxis"></div></th></tr></thead><tbody id="tlBody"></tbody></table></div><div class="tl-legend"><b>สัญลักษณ์</b><span><i class="tl-swatch purple"></i>รถที่วิ่ง 3 รอบในวันเดียว</span><span><i class="tl-swatch teal"></i>รถที่วิ่ง 2 รอบในวันเดียว</span><span><i class="tl-swatch orange"></i>รถที่วิ่ง 1 รอบในวันเดียว</span><span>💧 เวลา Unloading (รับน้ำมันลงถัง)</span><span class="tl-travel-legend" hidden><i class="tl-swatch tl-swatch-in"></i>วิ่งมาจากคลัง 60 นาที</span><span class="tl-travel-legend" hidden><i class="tl-swatch tl-swatch-out"></i>กลับคลัง 60 นาที</span><span class="tl-travel-legend" hidden><i class="tl-swatch tl-swatch-depot"></i>ช่วงเติมที่คลัง (ประมาณ)</span><span id="tlReviewLegend" hidden>⚠ ลายมือต้องยืนยัน</span></div><section id="pcuCard" class="pcu-card" aria-label="กราฟปริมาณรถบรรทุกน้ำมันบนถนนสูงสุดรายชั่วโมง" hidden><h2 class="pcu-title">ปริมาณรถบรรทุกน้ำมันบนถนนสูงสุดรายชั่วโมง (PCU)</h2><p class="pcu-subtitle">คำนวณรถพร้อมกันสูงสุดทุก 1 นาที · เวลาเดินทางขามาและขากลับ 60 นาที · รถบรรทุก 2.5 PCU/คัน · Safety Factor 1.10</p><div class="pcu-summary" aria-live="polite"></div><div class="pcu-graphic"></div><div class="pcu-hour-detail" aria-live="polite"></div><div class="pcu-legend"><span><i class="pcu-key pcu-key-normal"></i>ไม่เกินเกณฑ์</span><span><i class="pcu-key pcu-key-high"></i>มากกว่า 38 PCU</span><span><i class="pcu-key pcu-key-limit"></i>เส้นอ้างอิง 38 PCU</span></div><p class="pcu-footnote">แสดงจำนวนรถพร้อมกันสูงสุดที่แปลงเป็น PCU ไม่ใช่อัตราการไหลของจราจร (PCU/ชั่วโมง) และเส้น 38 PCU เป็นค่าอ้างอิงเพื่อบริหารรถ ไม่ใช่เกณฑ์ตัดสิน EIA โดยตรง</p></section><section class="fo-panel" id="foSummary" aria-label="สรุปการรับน้ำมันจากระบบ Fuel Oil"><div class="fo-head"><div><span class="fo-eyebrow">FUEL OIL · LIVE DATA</span><h2>สรุปการรับน้ำมันและแนวโน้มเชื้อเพลิง</h2></div><span class="fo-source" id="foSource">กำลังเชื่อมต่อ Fuel Oil…</span></div><div id="foContent" class="fo-content"><p class="fo-status">กำลังโหลดข้อมูลล่าสุดจาก Fuel Oil…</p></div></section>`;
+const minutes=s=>{if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(s||''))throw Error('เวลาต้องเป็น HH:mm');return +s.slice(0,2)*60 + +s.slice(3)};
+
+// Use a raster oil-drop marker so full-report PNG exports retain every marker.
+function makeOilDropPng(){
+ const cv=document.createElement('canvas');cv.width=48;cv.height=60;
+ const g=cv.getContext('2d');g.save();g.scale(3,3);
+ const p=new Path2D('M8 1 C6 4 2 8 2 12 A6 6 0 0 0 14 12 C14 8 10 4 8 1 Z');
+ g.shadowColor='rgba(90,51,24,.45)';g.shadowBlur=2;g.shadowOffsetY=1.5;
+ const fill=g.createLinearGradient(3,4,14,17);
+ fill.addColorStop(0,'#f8dfb1');fill.addColorStop(.35,'#dbaf78');fill.addColorStop(.72,'#b37c48');fill.addColorStop(1,'#8d582f');
+ g.fillStyle=fill;g.fill(p);g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0;
+ g.lineWidth=.85;g.strokeStyle='#fff2d8';g.stroke(p);
+ g.beginPath();g.moveTo(6.3,6.5);g.quadraticCurveTo(4.1,9.4,5,11.2);
+ g.strokeStyle='rgba(255,250,229,.92)';g.lineWidth=1.4;g.lineCap='round';g.stroke();
+ g.restore();return cv.toDataURL('image/png');
+}
+const oilDropPng=makeOilDropPng();
+
+function render(data,note){
+if(!Array.isArray(data)||!data.length||data.length>1000)throw Error('ต้องเป็นข้อมูล 1–1,000 แถว');
+const counts={},rounds={};let rows=data.map(r=>{const x={...r,plate:String(r.plate||''),province:String(r.province||''),date:String(r.date||'2026-11-16'),volume:Number(r.volume)||0};if(!x.plate)throw Error('ต้องมีทะเบียน');x.start=minutes(x.gateIn);x.finish=x.gateOut?minutes(x.gateOut):null;if(x.finish!==null&&x.finish<x.start)x.finish+=1440;const rawUnload=x.unloading?minutes(x.unloading):null;let candidate=rawUnload;if(candidate!==null&&x.finish!==null&&x.finish>=1440&&candidate<x.start)candidate+=1440;x.unload=(candidate!==null&&x.finish!==null&&candidate>=x.start&&candidate<=x.finish)?candidate:x.start;x.unloadFallback=(rawUnload===null||x.unload!==candidate);x.id=x.date+'|'+Fuel.normalize(x.plate)+'|'+Fuel.normalize(x.province);counts[x.id]=(counts[x.id]||0)+1;return x});
+if(new Set(rows.map(r=>r.date)).size>1)throw Error('กรุณาเลือกข้อมูลครั้งละหนึ่งวัน');
+const keys=new Set();for(const r of rows){const key=r.id+'|'+r.start;if(keys.has(key))throw Error('พบทะเบียนและเวลาเข้าซ้ำ');keys.add(key)}
+rows.sort((a,b)=>a.start-b.start);for(const r of rows)r.round=rounds[r.id]=(rounds[r.id]||0)+1;
+// Both views rank EVERY trip by Gate In, with Unloading as the tiebreak.
+// Travel mode changes presentation only: rows of the same vehicle stay together.
+rows.sort((a,b)=>a.start-b.start||a.unload-b.unload);
+rows.forEach((item,index)=>{item.originalOrder=index+1});
+const showTravel=document.getElementById('tlShowTravel').checked;
+const travelSortControls=document.getElementById('tlTravelSortControls');
+travelSortControls.hidden=false;
+{
+ const sortKey=document.getElementById('tlTravelSortKey').value;
+ const direction=document.getElementById('tlTravelSortDirection').value==='desc'?-1:1;
+ if(!showTravel&&sortKey==='unloading'){
+  // Standard view: order individual trips by their unloading timestamp.
+  rows.sort((a,b)=>direction*(a.unload-b.unload)||a.start-b.start||a.originalOrder-b.originalOrder);
+ }else if(showTravel||sortKey!=='firstIn'||direction<0){
+ // All trips remain on the first row for that plate. Sorting changes the
+ // ordering of vehicle groups only, never the order of trips within a group.
+ const cycles=new Map();
+ for(const r of rows){
+  const trips=cycles.get(r.id)||[];
+  trips.push(r);cycles.set(r.id,trips);
+ }
+ const groupMeta=new Map();
+ for(const [plate,trips] of cycles){
+  const first=trips[0],second=trips[1];
+  const chosen=sortKey==='secondIn'?second?.start:sortKey==='secondOut'?second?.finish:sortKey==='unloading'?Math.min(...trips.map(t=>t.unload)):first.start;
+  groupMeta.set(plate,{chosen:chosen??null,first:first.start,firstUnload:first.unload,firstOrder:first.originalOrder});
+ }
+ rows.sort((a,b)=>{
+  const aa=groupMeta.get(a.id),bb=groupMeta.get(b.id);
+  // Vehicles with no second trip (or without Gate Out) always appear last,
+  // regardless of ascending / descending selection.
+  if(aa.chosen===null&&bb.chosen!==null)return 1;
+  if(bb.chosen===null&&aa.chosen!==null)return -1;
+  const order=aa.chosen!==null&&bb.chosen!==null?direction*(aa.chosen-bb.chosen):0;
+  return order||aa.first-bb.first||aa.firstUnload-bb.firstUnload||aa.firstOrder-bb.firstOrder||a.start-b.start||a.unload-b.unload||a.originalOrder-b.originalOrder;
+ });
+ }
+}
+document.getElementById('tlOrderLabel').textContent=showTravel?'(ลำดับ Gate In · จัดกลุ่มตามทะเบียน)':'(เรียงตามเกณฑ์ที่เลือก · แสดงแยกเที่ยว)';
+const byTruck=new Map();
+const cyclesByTruck=new Map();
+for(const row of [...rows].sort((a,b)=>a.start-b.start)){const cycles=cyclesByTruck.get(row.id)||[];cycles.push(row);cyclesByTruck.set(row.id,cycles)}
+for(const r of [...rows].sort((a,b)=>a.start-b.start)){
+ const prev=byTruck.get(r.id);
+ // Depot dwell is inferred, not measured. Only display when the recorded gap can fit both 60-min drives.
+ if(prev&&prev.finish!==null){
+  const depotStart=prev.finish+60,depotEnd=r.start-60;
+  if(depotEnd>=depotStart)r.depot={start:depotStart,end:depotEnd,previous:prev};
+ }
+ byTruck.set(r.id,r);
+}
+const baseMin=Math.min(...rows.map(r=>r.start)),baseMax=Math.max(...rows.map(r=>r.finish??r.start),...rows.map(r=>r.unload??r.start));
+// Do not extend the chart axis earlier than 06:00, even if the modeled trip begins before that.
+const min=Math.max(6*60,Math.floor((showTravel?baseMin-60:baseMin)/60)*60);
+const max=Math.max(18*60,min+60,Math.ceil((showTravel?Math.max(...rows.map(r=>(r.finish??r.start)+60)):baseMax)/60)*60),span=max-min;
+host.querySelectorAll('.tl-travel-legend').forEach(el=>{el.hidden=!showTravel});
+const fmt=n=>String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(n%60).padStart(2,'0')+(n>=1440?' +1 วัน':'');
+const qty=rows.reduce((s,r)=>s+r.volume,0),durations=rows.filter(r=>r.finish!==null).map(r=>r.finish-r.start),avg=durations.length?Math.round(durations.reduce((a,b)=>a+b)/durations.length):null;
+const values=[['⟳','จำนวนรอบรวม',rows.length+' รอบ'],['◕','ปริมาณที่รับรวม',qty?qty.toLocaleString('th-TH',{maximumFractionDigits:2})+' ลิตร':'—'],['▤','ปริมาณเฉลี่ยต่อรอบ',qty?(qty/rows.length).toLocaleString('th-TH',{maximumFractionDigits:1})+' ลิตร/รอบ':'—'],['⇥','เวลาเข้าพื้นที่เร็วสุด',fmt(Math.min(...rows.map(r=>r.start)))+' น.'],['⇤','เวลาออกจากพื้นที่ช้าสุด',durations.length?fmt(Math.max(...rows.filter(r=>r.finish!==null).map(r=>r.finish)))+' น.':'—'],['◷','ระยะเวลาเฉลี่ยในพื้นที่',avg===null?'—':Math.floor(avg/60)+' ชม. '+String(avg%60).padStart(2,'0')+' นาที'],['▰','จำนวนรถบรรทุก',Object.values(counts).filter(n=>n===3).length+' คัน วิ่ง 3 รอบ / '+Object.values(counts).filter(n=>n===2).length+' คัน วิ่ง 2 รอบ / '+Object.values(counts).filter(n=>n===1).length+' คัน วิ่ง 1 รอบ'+(Object.values(counts).some(n=>n>3)?' / '+Object.values(counts).filter(n=>n>3).length+' คัน เกิน 3 รอบ':'')]];
+const kpis=document.getElementById('tlKpis');kpis.replaceChildren();for(const [icon,label,value]of values){const card=document.createElement('div');card.className='tl-kpi';const small=document.createElement('div');small.textContent=icon+'  '+label;const strong=document.createElement('strong');strong.textContent=value;card.append(small,strong);kpis.append(card)}
+const axis=document.getElementById('tlAxis');axis.replaceChildren();for(let t=min;t<=max;t+=60){const tick=document.createElement('span');tick.style.left=(t-min)/span*100+'%';tick.textContent=fmt(t);axis.append(tick)}
+const reviewLegend=document.getElementById('tlReviewLegend');if(reviewLegend)reviewLegend.hidden=!rows.some(r=>r.reviewRequired);
+const body=document.getElementById('tlBody');body.replaceChildren();
+const maxTripVolume=Math.max(0,...rows.map(r=>Number(r.volume)||0));
+for(const [i,r] of rows.entries()){
+ const tr=document.createElement('tr');
+ if(showTravel&&r.round===1&&i>0)tr.classList.add('tl-truck-group-start');
+ // Keep the original sheet-wide round identifier: e.g. round 21 remains 21,
+ // even if this is the second trip made by a particular vehicle.
+ const reportedRound=Number.isInteger(Number(r.trip))&&Number(r.trip)>0?Number(r.trip):r.round;
+ for(const [column,v] of [r.originalOrder,reportedRound,r.plate+(r.reviewRequired?' ⚠':''),r.gateIn,r.unloadFallback?r.gateIn:r.unloading,r.gateOut||'—',r.volume>0?r.volume.toLocaleString('th-TH',{maximumFractionDigits:2}):'—'].entries()){
+  const td=document.createElement('td');td.textContent=v;
+  if(column===0)td.classList.add('tl-seq-cell');
+  if(column===6){
+   td.classList.add('tl-volume-cell');
+   const fill=document.createElement('span');fill.className='tl-volume-bar '+(counts[r.id]>=3?'purple':counts[r.id]===2?'teal':'orange');
+   const share=maxTripVolume>0?Math.max(0,Math.min(100,r.volume/maxTripVolume*100)):0;
+   fill.style.width=share+'%';
+   td.title=r.volume>0?r.volume.toLocaleString('th-TH',{maximumFractionDigits:2})+' ลิตร ('+share.toFixed(1)+'% ของเที่ยวสูงสุด)':'ไม่มีข้อมูลปริมาณน้ำมัน';
+   const label=document.createElement('span');label.className='tl-volume-label';label.textContent=v;
+   td.replaceChildren(fill,label);
+  }
+  if(r.reviewRequired)td.title=r.sourceNote||'ต้องตรวจทาน';tr.append(td)
+ }
+ const cell=document.createElement('td');cell.className='tl-chart';cell.style.setProperty('--step',60/span*100+'%');
+ if(showTravel&&r.round===1)cell.classList.add('tl-combined-chart');
+ // When the checkbox is on, all runs of one plate are drawn along its first
+ // row. Other rows retain real gate/unload/round figures, but no duplicate bars.
+ const cycles=showTravel?(r.round===1?cyclesByTruck.get(r.id):[]):[r];
+ const addSegment=(trip,start,end,cssClass,description,extra={})=>{
+  if(!(end>start)||end<=min||start>=max)return null;
+  const visibleStart=Math.max(start,min),visibleEnd=Math.min(end,max);
+  const segment=document.createElement('div');
+  segment.className=cssClass==='tl-unloading-dark'?'tl-unloading-dark '+(counts[trip.id]>=3?'purple':counts[trip.id]===2?'teal':'orange'):'tl-trip-segment '+cssClass;
+  segment.style.left=(visibleStart-min)/span*100+'%';
+  segment.style.width=(visibleEnd-visibleStart)/span*100+'%';
+  segment.title=trip.plate+' · '+description+' · '+fmt(start)+'–'+fmt(end);
+  for(const [name,value]of Object.entries(extra))segment.dataset[name]=value;
+  cell.append(segment);return segment;
+ };
+ for(const trip of cycles){
+  if(showTravel)addSegment(trip,trip.start-60,trip.start,'tl-trip-in','เดินทางจากคลังมายังโรงไฟฟ้า (ประมาณ 60 นาที)');
+  const bar=document.createElement('div');
+  bar.className='tl-bar '+(counts[trip.id]>=3?'purple':counts[trip.id]===2?'teal':'orange');
+  const visibleStart=Math.max(min,trip.start),visibleEnd=Math.min(max,trip.finish??trip.start);
+  bar.style.left=(visibleStart-min)/span*100+'%';
+  bar.style.width=Math.max(.2,Math.max(0,visibleEnd-visibleStart)/span*100)+'%';
+  if((trip.finish??trip.start)<=min||trip.start>=max)bar.style.display='none';
+  const tripRound=Number.isInteger(Number(trip.trip))&&Number(trip.trip)>0?trip.trip:trip.round;
+  bar.title=trip.plate+' รอบ '+tripRound+' | '+trip.gateIn+'–'+(trip.gateOut||'ยังไม่ออก');
+  cell.append(bar);
+  // Each visible bar displays its original row sequence, including when all
+  // journeys of the same truck share a single timeline row.
+  if(visibleEnd>min&&trip.start<max){
+   const rank=document.createElement('span');
+   rank.className='tl-bar-rank';
+   rank.style.left=(visibleStart-min)/span*100+'%';
+   rank.textContent=String(trip.originalOrder);
+   rank.title='ลำดับรายการ '+trip.originalOrder+' · '+trip.plate;
+   cell.append(rank);
+  }
+  // Highlight the nominal 50-minute unloading window without extending past GateOut.
+  if(trip.unload!==null&&trip.finish!==null){
+   const darkEnd=Math.min(trip.finish,trip.unload+50);
+   if(darkEnd>trip.unload)addSegment(trip,trip.unload,darkEnd,'tl-unloading-dark','ช่วงหลังเริ่ม Unloading (ประมาณ '+(darkEnd-trip.unload)+' นาที)');
+  }
+  if(showTravel&&trip.finish!==null)addSegment(trip,trip.finish,trip.finish+60,'tl-trip-out','เดินทางจากโรงไฟฟ้ากลับคลัง (ประมาณ 60 นาที)');
+  if(showTravel&&trip.depot){
+   const dwell=Math.round(trip.depot.end-trip.depot.start);
+   // Depot dwell is inferred from GateOut of prior cycle and next GateIn,
+   // with two 60-minute drives subtracted. It is not measured fueling time.
+   if(dwell>0){
+    addSegment(trip,trip.depot.start,trip.depot.end,'tl-trip-depot','เวลาที่คลังโดยประมาณ '+Math.floor(dwell/60)+' ชม. '+String(dwell%60).padStart(2,'0')+' นาที');
+    const depotLabel=document.createElement('span');depotLabel.className='tl-depot-duration';
+    depotLabel.style.left=((Math.max(trip.depot.start,min)+Math.min(trip.depot.end,max))/2-min)/span*100+'%';
+    if(trip.depot.end<=min||trip.depot.start>=max)depotLabel.hidden=true;
+    depotLabel.textContent=Math.floor(dwell/60)+' ชม. '+String(dwell%60).padStart(2,'0')+' น.';
+    depotLabel.title='เวลาที่คลังโดยประมาณ ไม่ใช่เวลาที่บันทึกการเติมน้ำมันจริง';cell.append(depotLabel);
+   }
+  }
+  if(trip.unload!==null){
+   const dot=document.createElement('img');dot.className='tl-drop';dot.src=oilDropPng;dot.alt='';
+   dot.setAttribute('aria-label','เวลาเริ่มรับน้ำมันลงถัง');
+   dot.style.left=(trip.unload-min)/span*100+'%';
+   dot.title=trip.unloadFallback?'Unloading ใช้เวลาเข้าแทน ('+trip.gateIn+')':'Unloading '+trip.unloading;
+   if(trip.unload>=min&&trip.unload<=max)cell.append(dot);
+  }
+ }
+ tr.append(cell);body.append(tr);
+}
+try{if(typeof window.renderPcuChart==='function')window.renderPcuChart(data)}catch(pcuError){console.error('PCU chart',pcuError);const card=document.getElementById('pcuCard');if(card){card.hidden=false;card.querySelector('.pcu-summary').textContent='ไม่สามารถคำนวณกราฟ PCU: '+pcuError.message}}
+document.getElementById('tlNote').textContent=note||'ข้อมูลจาก Google Sheets';
+}
+document.getElementById('tlPrint').onclick=()=>window.print();
+const exportPngButton=document.getElementById('tlExportPng');
+const exportTimelinePngButton=document.getElementById('tlExportTimelinePng');
+exportPngButton.title='บันทึก PNG รวมกราฟ PCU';exportPngButton.setAttribute('aria-label','บันทึก PNG รวมกราฟ PCU');
+let pngLibraryPromise=null;
+function loadPngLibrary(){
+ if(typeof window.html2canvas==='function')return Promise.resolve(window.html2canvas);
+ if(pngLibraryPromise)return pngLibraryPromise;
+ pngLibraryPromise=new Promise((resolve,reject)=>{
+  const sources=['https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js','https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js'];
+  function trySource(index){
+   if(index>=sources.length){reject(Error('ไม่สามารถโหลดเครื่องมือสร้าง PNG ได้ กรุณาตรวจอินเทอร์เน็ต'));return}
+   const script=document.createElement('script');script.src=sources[index];script.async=true;
+   script.onload=()=>{if(typeof window.html2canvas==='function')resolve(window.html2canvas);else{script.remove();trySource(index+1)}};
+   script.onerror=()=>{script.remove();trySource(index+1)};document.head.append(script);
+  }
+  trySource(0);
+ }).catch(error=>{pngLibraryPromise=null;throw error});
+ return pngLibraryPromise;
+}
+async function exportReportPng(includePcu,button){
+ if(!document.querySelector('#tlBody tr')){window.alert('ยังไม่มีข้อมูล Timeline สำหรับบันทึกภาพ');return}
+ const oldTitle=button.title;
+ exportPngButton.disabled=true;exportTimelinePngButton.disabled=true;button.title='กำลังสร้างไฟล์ PNG';
+ try{
+  const html2canvas=await loadPngLibrary();
+  const source=document.getElementById('nativeTimeline');
+  await Promise.all([...source.querySelectorAll('img.tl-drop')].map(img=>img.decode().catch(()=>{})));
+  const table=source.querySelector('.tl-table');
+  const pcuSvg=includePcu?source.querySelector('.pcu-graphic svg'):null;
+  if(document.fonts?.ready)await document.fonts.ready;
+  const captureWidth=Math.max(source.clientWidth,table?.scrollWidth||0,pcuSvg?.getBoundingClientRect().width||0,1500)+28;
+  closeCalendar();
+  const canvas=await html2canvas(source,{
+   backgroundColor:'#ffffff',scale:2,useCORS:true,logging:false,
+   width:captureWidth,windowWidth:captureWidth,scrollX:0,scrollY:0,
+   onclone:clonedDocument=>{
+    const cloned=clonedDocument.getElementById('nativeTimeline');
+    if(!includePcu){cloned.querySelector('#pcuCard')?.remove();cloned.querySelector('#foSummary')?.remove();}
+    cloned.style.width=captureWidth+'px';cloned.style.maxWidth='none';cloned.style.margin='0';
+    for(const selector of ['.tl-tools','#tlNote']){
+     const element=cloned.querySelector(selector);if(element)element.style.display='none';
+    }
+    const overflow=cloned.querySelector('.tl-overflow');
+    if(overflow){overflow.style.overflow='visible';overflow.style.width='100%'}
+    const clonedTable=cloned.querySelector('.tl-table');
+    if(clonedTable){clonedTable.style.minWidth='0';clonedTable.style.width='100%'}
+    const pcuGraphic=cloned.querySelector('.pcu-graphic');
+    if(pcuGraphic){pcuGraphic.style.overflow='visible';pcuGraphic.style.width='100%'}
+    const pcuSvg=cloned.querySelector('.pcu-graphic svg');
+    if(pcuSvg){pcuSvg.style.minWidth='0';pcuSvg.style.width='100%'}
+    // html2canvas may omit CSS repeating-linear-gradient on table cells.
+    // Build actual hourly grid elements using the same positions as the X-axis ticks.
+    const hourPositions=[...cloned.querySelectorAll('#tlAxis span')].map(tick=>tick.style.left).filter(Boolean);
+    cloned.querySelectorAll('td.tl-chart').forEach(cell=>{
+     cell.style.backgroundImage='none';
+     for(const left of hourPositions){
+      const line=clonedDocument.createElement('span');
+      line.className='tl-export-hour-grid';
+      Object.assign(line.style,{position:'absolute',left,top:'0',bottom:'0',width:'1px',backgroundColor:'#b8c6d5',opacity:'0.72',pointerEvents:'none',zIndex:'0'});
+      cell.insertBefore(line,cell.firstChild);
+     }
+     cell.querySelectorAll('.tl-bar,.tl-drop').forEach(marker=>{
+      marker.style.zIndex=marker.classList.contains('tl-drop')?'2':'1';
+     });
+    });
+   }
+  });
+  const filename='CHN-Diesel-Timeline-'+(document.getElementById('tlDateSelect')?.value||'report')+(includePcu?'-with-PCU':'-Timeline-Only')+'.png';
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(Error('ไม่สามารถสร้างไฟล์ PNG ได้')),'image/png'));
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }catch(error){console.error('PNG export failed',error);window.alert('บันทึก PNG ไม่สำเร็จ: '+error.message)}
+ finally{exportPngButton.disabled=false;exportTimelinePngButton.disabled=false;button.title=oldTitle}
+}
+exportPngButton.onclick=()=>exportReportPng(true,exportPngButton);
+exportTimelinePngButton.onclick=()=>exportReportPng(false,exportTimelinePngButton);
+let sheetRows=[];const select=document.getElementById('tlDateSelect');const refresh=document.getElementById('tlRefresh');
+const calButton=document.getElementById('tlCalendarButton'),calPanel=document.getElementById('tlCalendarPanel');
+const calGrid=document.getElementById('tlCalGrid'),calMonthLabel=document.getElementById('tlCalMonth');
+let calYear=2026,calMonth=10;
+const availableDays=()=>new Set([...select.options].map(option=>option.value));
+const localDate=iso=>new Date(iso+'T12:00:00+07:00');
+const pad2=n=>String(n).padStart(2,'0');
+function drawCalendar(){
+ const first=new Date(Date.UTC(calYear,calMonth,1));
+ calMonthLabel.textContent=first.toLocaleDateString('th-TH',{month:'long',year:'numeric',timeZone:'UTC'});
+ calGrid.replaceChildren();
+ const weekdays=['อา','จ','อ','พ','พฤ','ศ','ส'];
+ weekdays.forEach((day,i)=>{const node=document.createElement('span');node.className='tl-cal-weekday'+(i===0?' sunday':i===6?' saturday':'');node.textContent=day;calGrid.append(node)});
+ const offset=first.getUTCDay(),days=new Date(Date.UTC(calYear,calMonth+1,0)).getUTCDate(),allowed=availableDays();
+ for(let n=0;n<offset;n++){const blank=document.createElement('span');blank.className='tl-cal-empty';calGrid.append(blank)}
+ for(let n=1;n<=days;n++){
+  const date=calYear+'-'+pad2(calMonth+1)+'-'+pad2(n),weekday=new Date(Date.UTC(calYear,calMonth,n)).getUTCDay();
+  const button=document.createElement('button');button.type='button';button.textContent=String(n);
+  button.className='tl-cal-day'+(weekday===0?' sunday':weekday===6?' saturday':'')+(date===select.value?' selected':'');
+  button.disabled=!allowed.has(date);
+  button.setAttribute('aria-label',localDate(date).toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Bangkok'}));
+  button.setAttribute('aria-pressed',String(date===select.value));
+  button.onclick=()=>{select.value=date;select.dispatchEvent(new Event('change',{bubbles:true}));closeCalendar()};
+  calGrid.append(button);
+ }
+}
+function closeCalendar(){calPanel.hidden=true;calButton.setAttribute('aria-expanded','false')}
+calButton.onclick=()=>{if(!calPanel.hidden){closeCalendar();return}const d=select.value;if(d){calYear=+d.slice(0,4);calMonth=+d.slice(5,7)-1}drawCalendar();calPanel.hidden=false;calButton.setAttribute('aria-expanded','true')};
+document.getElementById('tlCalPrev').onclick=()=>{const d=new Date(Date.UTC(calYear,calMonth-1,1));calYear=d.getUTCFullYear();calMonth=d.getUTCMonth();drawCalendar()};
+document.getElementById('tlCalNext').onclick=()=>{const d=new Date(Date.UTC(calYear,calMonth+1,1));calYear=d.getUTCFullYear();calMonth=d.getUTCMonth();drawCalendar()};
+document.addEventListener('pointerdown',event=>{if(!calPanel.hidden&&!event.target.closest('.tl-date-wrap,.tl-calendar-panel'))closeCalendar()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeCalendar()});
+document.getElementById('tlShowTravel').addEventListener('change',()=>{if(sheetRows.length&&select.value)showDay()});
+for(const id of ['tlTravelSortKey','tlTravelSortDirection']){
+ document.getElementById(id).addEventListener('change',()=>{if(sheetRows.length&&select.value)showDay()});
+}
+
+function showDay(){if(select.value){calButton.textContent=localDate(select.value).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'})+' ▾';calYear=+select.value.slice(0,4);calMonth=+select.value.slice(5,7)-1;if(!calPanel.hidden)drawCalendar()}const chosen=sheetRows.filter(r=>r.date===select.value);render(chosen,'อ่านจาก Google Sheets · '+new Date().toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok'})+' น.'+(chosen.some(r=>r.reviewRequired)?' · ⚠ มีรายการที่ต้องยืนยันทะเบียน':''));host.querySelector('.tl-title p').textContent='โรงไฟฟ้าจะนะ จ.สงขลา ｜ วันที่ '+new Date(select.value+'T12:00:00+07:00').toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Bangkok'})+' ｜ ป้อม 1';}
+async function refreshSheet(){refresh.disabled=true;document.getElementById('tlNote').textContent='กำลังอ่าน Google Sheets…';try{const result=await window.FuelSheet.load();const days=[...new Set(result.map(r=>r.date))].sort();if(!days.length)throw Error('ชีตยังไม่มีรายการรถ');const previous=select.value;sheetRows=result;select.replaceChildren(...days.map(day=>{const o=document.createElement('option');o.value=day;o.textContent=day;return o}));select.value=days.includes(previous)?previous:days.at(-1);showDay()}catch(e){document.getElementById('tlNote').textContent='อ่านชีตไม่สำเร็จ: '+e.message+(sheetRows.length?' · กราฟที่เห็นเป็นข้อมูลจากการโหลดครั้งก่อน':'')}finally{refresh.disabled=false}}
+select.onchange=showDay;refresh.onclick=()=>{refreshSheet();refreshFuelSummary()};await refreshSheet();
+
+/* Fuel Oil summary is a read-only feed from the existing CHN Fuel Oil Apps Script.
+   A failed request never interrupts the Timeline, PCU chart or PNG export. */
+const fuelSummaryUrl='https://script.google.com/macros/s/AKfycbzDvnbDYotfXf4_5FkYZ1WK0sy-BYOxPlgu594uu-NX9xM_ZUDfucU57kDMqdvk5mXF/exec';
+function loadFuelSummary(){
+ return new Promise((resolve,reject)=>{
+  const callback='chnOilSummary_'+Date.now()+'_'+Math.floor(Math.random()*1e5);
+  const script=document.createElement('script');let timer;
+  function done(){clearTimeout(timer);script.remove();delete window[callback]}
+  window[callback]=data=>{done();if(!data||data.ok!==true)reject(Error('Fuel Oil ไม่ส่งข้อมูลสรุป'));else resolve(data)};
+  script.onerror=()=>{done();reject(Error('ไม่สามารถเชื่อมต่อ Fuel Oil ได้'))};
+  timer=setTimeout(()=>{done();reject(Error('หมดเวลารอข้อมูล Fuel Oil'))},18000);
+  script.src=fuelSummaryUrl+'?action=oilTruckSummary&callback='+callback+'&_='+Date.now();
+  document.head.append(script);
+ });
+}
+function renderFuelSummary(data){
+ const host=document.getElementById('foContent'),source=document.getElementById('foSource');
+ const number=value=>Number.isFinite(Number(value))?Number(value).toLocaleString('th-TH',{minimumFractionDigits:3,maximumFractionDigits:3}):'—';
+ const text=(tag,cls,value)=>{const node=document.createElement(tag);if(cls)node.className=cls;node.textContent=String(value);return node};
+ const date=iso=>{if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(iso)))return String(iso||'—');const [y,m,d]=iso.split('-');return d+'/'+m+'/'+String(Number(y)+543).slice(-2)};
+ source.textContent='ข้อมูลจริง ณ '+date(data.day)+' · effchn0/fuel-oil-web';
+ const lots=Array.isArray(data.lots)?data.lots:[];
+ const trend=(Array.isArray(data.trend)?data.trend:[]).filter(p=>/^\\d{4}-\\d{2}-\\d{2}$/.test(String(p.day)));
+ const main=text('div','fo-lot-card','');main.textContent='';
+ const title=text('div','fo-card-heading','สรุปการรับน้ำมันตามสัญญา');main.append(title);
+ const tiles=document.createElement('div');tiles.className='fo-metrics';
+ for(const [caption,value,cls] of [['รับแล้วรวม',data.receivedTotal,'received'],['คงเหลือตามสัญญา',data.remainingTotal,'remaining'],['รวมตามสัญญา',data.targetTotal,'target']]){
+  const box=text('div','fo-metric '+cls,'');box.append(text('small','',caption),text('strong','',number(value)+' ML'));tiles.append(box)
+ }
+ main.append(tiles);
+ const pct=Number(data.targetTotal)>0?Math.min(100,Number(data.receivedTotal)/Number(data.targetTotal)*100):0;
+ const progress=text('div','fo-progress','');const fill=text('span','','');fill.style.width=pct.toFixed(2)+'%';progress.append(fill);
+ main.append(progress,text('div','fo-pct','รับแล้ว '+pct.toFixed(1)+'% ของสัญญา'));
+ const grid=document.createElement('div');grid.className='fo-lots';
+ const head=text('div','fo-lot-row fo-lot-label','');for(const t of ['Lot / ช่วงรับน้ำมัน','รับจริง','คงเหลือ','สัญญา'])head.append(text('span','',t));grid.append(head);
+ for(const lot of lots){
+  const row=text('div','fo-lot-row','');const label=text('span','fo-lot-name','');label.append(text('b','',lot.lotNo),text('small','',date(lot.startDate)+' – '+date(lot.endDate)));row.append(label);
+  const target=Number(lot.target)||0,receipt=Number(lot.received)||0,remaining=Number(lot.remaining)||0;
+  for(const [value,kind] of [[receipt,'received'],[remaining,'remaining'],[target,'target']]){
+   const cell=text('span','fo-lot-cell '+kind,'');const bar=text('i','fo-heat','');
+   bar.style.width=(target>0?Math.min(100,value/target*100):0).toFixed(2)+'%';
+   cell.append(bar,text('b','',number(value)));row.append(cell);
+  }
+  grid.append(row);
+ }
+ if(!lots.length)grid.append(text('p','fo-status','ไม่มีข้อมูล Lot จาก Fuel Oil'));
+ main.append(grid);
+ const right=text('div','fo-right','');const panel=text('div','fo-chart-card','');panel.append(text('div','fo-card-heading','Effective Stock / Consumption / Receipts'));
+ const legend=text('div','fo-chart-legend','');for(const [label,color] of [['Effective Stock','stock'],['Consumption','use'],['Receipts','receipt']])legend.append(text('span',color,'● '+label));panel.append(legend);
+ const svgHost=text('div','fo-chart-host','');panel.append(svgHost);
+ const status=text('div','fo-chart-note','');
+ panel.append(status);
+ const makeChart=(period)=>{
+  const shown=period===0?trend:trend.slice(-period);
+  svgHost.replaceChildren();
+  if(!shown.length){svgHost.append(text('p','fo-status','ยังไม่มีข้อมูลกราฟแนวโน้ม'));return}
+  const ns='http://www.w3.org/2000/svg';
+  const S=(tag,attr={})=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attr))el.setAttribute(k,String(v));return el};
+  const W=940,H=290,L=46,R=46,T=22,B=48,pw=W-L-R,ph=H-T-B;
+  const valid=shown.filter(p=>Number.isFinite(Number(p.stock))&&p.stock!==null);
+  const maxStock=Math.max(18,...valid.map(p=>Number(p.stock)))*1.05;
+  const maxFlow=Math.max(1.6,...shown.map(p=>Math.max(Number(p.receipt)||0,Number(p.consumption)||0)))*1.12;
+  const x=i=>L+(shown.length<=1?pw/2:i*pw/(shown.length-1));
+  const ys=v=>T+ph*(1-Math.max(0,Number(v))/maxStock);
+  const yf=v=>T+ph*(1-Math.max(0,Number(v))/maxFlow);
+  const svg=S('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'กราฟแนวโน้ม Stock, Consumption และ Receipts'});
+  const ticks=4;for(let i=0;i<=ticks;i++){let y=T+i*ph/ticks;svg.append(S('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'#e7edf5','stroke-width':1}));const txt=S('text',{x:L-8,y:y+4,'text-anchor':'end',class:'fo-axis'});txt.textContent=(maxStock*(1-i/ticks)).toFixed(0);svg.append(txt)}
+  for(const [limit,color] of [[5,'#d9aa33'],[2,'#e06b74']]){let y=ys(limit);svg.append(S('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:color,'stroke-dasharray':'5 5','stroke-width':1.2,opacity:.75}))}
+  const barwidth=Math.min(9,Math.max(2,pw/Math.max(25,shown.length)/3));
+  const stockParts=[];
+  shown.forEach((p,i)=>{
+   const xx=x(i),actual=Number(p.stock),hasStock=p.stock!==null&&p.stock!==undefined&&Number.isFinite(actual);
+   for(const [val,offset,color] of [[Number(p.consumption)||0,-barwidth/2,'#20aa98'],[Number(p.receipt)||0,barwidth/2,'#f4a72c']]){
+    const y=yf(val),rect=S('rect',{x:xx+offset-barwidth/2,y,width:barwidth,height:Math.max(0,T+ph-y),rx:1,fill:color,opacity:.75});
+    const title=S('title');title.textContent=p.day+' · '+(color==='#20aa98'?'ใช้':'รับ')+' '+number(val)+' ML';rect.append(title);svg.append(rect);
+   }
+   if(hasStock)stockParts.push((i===0||shown[i-1].stock===null?'M':'L')+xx.toFixed(1)+' '+ys(actual).toFixed(1));
+   if(hasStock&&(i===shown.length-1||i%Math.max(1,Math.floor(shown.length/12))===0)){let c=S('circle',{cx:xx,cy:ys(actual),r:2.3,fill:'#1773c8'});const title=S('title');title.textContent=p.day+' · Stock '+number(actual)+' ML';c.append(title);svg.append(c)}
+  });
+  svg.append(S('path',{d:stockParts.join(' '),fill:'none',stroke:'#1773c8','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  const step=Math.max(1,Math.ceil(shown.length/8));
+  shown.forEach((p,i)=>{if(i%step!==0&&i!==shown.length-1)return;const tick=S('text',{x:x(i),y:H-18,'text-anchor':'middle',class:'fo-axis'});tick.textContent=date(p.day).slice(0,5);svg.append(tick)});
+  svgHost.append(svg);
+  status.textContent='Stock หน่วย ML (แกนซ้าย) · ใช้/รับ ML ต่อวัน (แกนขวา) · '+date(shown[0].day)+' – '+date(shown[shown.length-1].day)+(data.gapDetected?' · ข้อมูล Stock ขาดช่วง':'');
+ };
+ const choices=text('div','fo-chart-period','');for(const [label,days] of [['30 วัน',30],['60 วัน',60],['ทั้งหมด',0]]){const btn=text('button','',''+label);btn.type='button';if(days===30)btn.classList.add('active');btn.onclick=()=>{choices.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');makeChart(days)};choices.append(btn)}panel.querySelector('.fo-card-heading').append(choices);makeChart(30);right.append(panel);
+ const snapshot=text('div','fo-snapshot','');snapshot.append(text('div','fo-card-heading','สถานะล่าสุด · '+date(data.day)));
+ for(const [label,value,unit,kind] of [['Effective Stock',data.stock,'ML','stock'],['รับวันนี้',data.receipt,'ML','receipt'],['ใช้วันนี้',data.consumption,'ML','use']]){
+  const stat=text('div','fo-snapshot-stat '+kind,'');stat.append(text('span','',label),text('strong','',number(value)+' '+unit));snapshot.append(stat);
+ }
+ right.append(snapshot);
+ host.replaceChildren(main,right);
+}
+async function refreshFuelSummary(){
+ const source=document.getElementById('foSource'),area=document.getElementById('foContent');
+ try{const data=await loadFuelSummary();renderFuelSummary(data)}
+ catch(err){source.textContent='ไม่สามารถเชื่อมต่อ Fuel Oil';area.replaceChildren();const msg=document.createElement('p');msg.className='fo-status fo-error';msg.textContent='ยังโหลดข้อมูล Fuel Oil ไม่สำเร็จ · '+err.message;const a=document.createElement('a');a.href='https://effchn-jda.web.app/';a.target='_blank';a.rel='noopener noreferrer';a.textContent='เปิดระบบ Fuel Oil';area.append(msg,a)}
+}
+refreshFuelSummary();
+
 })();
 </script><style>.tl-summary-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:12px;align-items:stretch;margin:12px 0 20px}.tl-summary-layout .tl-kpis{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}.tl-summary-layout .tl-kpi:last-child{grid-column:span 3}#fuelStockSlot{min-width:0;display:flex}#fuelStockSlot .fuel-stock-card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;min-width:0}#fuelStockSlot svg{max-height:145px}#pcuCard{padding:12px 0;border:0;box-shadow:none;min-width:0}.pcu-graphic{width:100%;border:0;overflow-x:auto;overflow-y:hidden;margin-left:0}.pcu-sheet > svg{min-width:0;max-width:none;height:400px;display:block;flex:none}.fuel-stock-card button{font-size:12px}@media(max-width:760px){.tl-summary-layout{min-width:700px}.tl-summary-layout .tl-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}</style><style>.tl-summary-layout{display:flex;min-width:0}.tl-summary-layout .tl-kpis{flex:1;grid-template-columns:repeat(6,minmax(0,1fr)) 1.35fr}.tl-summary-layout .tl-kpi:last-child{grid-column:auto}.pcu-plot-wrap{position:relative}.pcu-plot-wrap #fuelStockSlot{position:absolute;left:0;top:12px;bottom:24px;z-index:2;max-width:none;overflow:hidden}.pcu-plot-wrap .fuel-stock-card{justify-content:center!important;gap:8px}.pcu-caption{text-align:left;margin-top:10px}.pcu-caption .pcu-title,.pcu-caption .pcu-subtitle,.pcu-caption .pcu-summary{text-align:left;margin-left:0}.pcu-plot-wrap .fuel-stock-card button{align-self:flex-start}@media(max-width:760px){.tl-summary-layout .tl-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.tl-summary-layout .tl-kpi:last-child{grid-column:span 3}}</style><style>.pcu-sheet{position:relative;min-height:400px;flex:none}.pcu-graphic{display:block;overflow-x:auto}.pcu-sheet>svg{display:block}.pcu-sheet #fuelStockSlot{position:absolute;left:0;top:8px;bottom:16px;z-index:2}.pcu-sheet .fuel-stock-card{padding:16px!important;gap:10px;justify-content:space-between!important;font-size:16px;line-height:1.35}.pcu-sheet .fuel-stock-card h2{font-size:22px!important}.pcu-sheet .fuel-stock-card>div:first-of-type{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;gap:10px!important}.pcu-sheet #fuelStockSlot svg{max-height:220px;width:100%;height:auto}.pcu-sheet .fo-change{font-size:15px;font-weight:650}.pcu-sheet .fo-status{font-size:13px}.pcu-sheet .fo-use,.pcu-sheet .fo-receipt{font-size:23px;white-space:nowrap}.pcu-sheet .fuel-stock-card button{font-size:13px;padding:7px 16px!important}.pcu-sheet .fuel-stock-card progress{height:12px}</style><style>.tl-table th:not(.tl-chart-head){padding:4px 2px;overflow-wrap:anywhere;line-height:1.15}.tl-table td:not(.tl-chart){padding:0 3px;white-space:nowrap}.tl-table th:nth-child(1){width:38px}.tl-table th:nth-child(2){width:36px}.tl-table th:nth-child(3){width:90px}.tl-table th:nth-child(4),.tl-table th:nth-child(5),.tl-table th:nth-child(6){width:53px}.tl-table th:nth-child(7){width:76px}.tl-table td.tl-volume-cell{padding:0 4px}.pcu-sheet .fuel-stock-card{padding:10px!important;gap:6px}.pcu-sheet .fuel-stock-card h2{font-size:19px!important}.pcu-sheet .fuel-stock-card strong{font-size:clamp(28px,3vw,44px)!important}.pcu-sheet .fo-use,.pcu-sheet .fo-receipt{font-size:19px}</style><style>.pcu-sheet #fuelStockSlot svg{min-width:0!important;max-width:100%!important;width:100%!important;height:auto!important;max-height:200px!important}.pcu-sheet #fuelStockSlot .fuel-stock-card{box-sizing:border-box;overflow:visible}.tl-table th:first-child small{display:none}.tl-table th:nth-child(5){overflow-wrap:normal;word-break:normal;font-size:11px}</style><style>.tl-title{position:relative;padding-right:140px}.tl-version{position:absolute;right:0;top:0;font:600 11px/1.4 monospace;color:#64748b;white-space:nowrap}.pcu-export-raster{object-fit:fill!important;min-width:0!important;max-width:none!important;transform:none!important}@media(max-width:700px){.tl-title{padding-right:0;padding-top:18px}.tl-version{font-size:10px}}</style><style>.fo-forecast{background:#e4f3ed;border-left:3px solid #21865b;padding:5px 8px;border-radius:6px;line-height:1.2;color:#176747}.fo-forecast[hidden]{display:none!important}.fo-forecast-date{font-size:12px;font-weight:600}.fo-forecast-value{font-size:26px;display:block}.fo-forecast-detail{font-size:12px}.pcu-sheet .fuel-stock-card:has(.fo-forecast:not([hidden])){gap:3px;justify-content:flex-start!important}.fuel-stock-card:has(.fo-forecast:not([hidden])) h2{margin-bottom:3px!important}.fuel-stock-card:has(.fo-forecast:not([hidden])) hr{margin:2px 0}.fuel-stock-card:has(.fo-forecast:not([hidden])) svg{max-height:145px!important}.fuel-stock-card:has(.fo-forecast:not([hidden])) button{padding:3px 10px!important}</style><style>.pcu-sheet #fuelStockSlot{position:absolute;top:8px;bottom:auto;overflow:visible}.pcu-sheet .fuel-stock-card{height:auto!important;min-height:0;gap:6px!important;justify-content:flex-start!important}.pcu-sheet{min-height:470px}.fo-actual-date{display:block;font-size:13px;color:#456b7a;margin-bottom:4px}.fo-actual-flow{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}.fo-forecast-change{font-size:13px;font-weight:700;margin:3px 0}.fo-status{font-size:11px}.pcu-sheet .fuel-stock-card .fo-change{font-size:13px}.pcu-sheet .fuel-stock-card:has(.fo-forecast:not([hidden])) svg{max-height:140px!important}.pcu-sheet .fuel-stock-card button{margin-top:0}.pcu-sheet:has(.fo-forecast:not([hidden])){min-height:510px}</style><style>.pcu-sheet .fuel-stock-card>div:first-of-type{align-items:start!important}.fo-actual-flow{margin-top:5px;gap:5px;font-size:11px}.pcu-sheet .fo-use,.pcu-sheet .fo-receipt{font-size:15px}.fo-forecast{display:grid;grid-template-columns:1fr 1fr;column-gap:6px;align-items:center}.fo-forecast-date{grid-column:1/-1}.fo-forecast-value{grid-column:1;grid-row:2}.fo-forecast-change{grid-column:2;grid-row:2;font-size:12px}.fo-forecast-detail{grid-column:1/-1}.fuel-stock-card [hidden]{display:none!important}.pcu-sheet,.pcu-sheet:has(.fo-forecast:not([hidden])){min-height:400px}.pcu-sheet .fuel-stock-card h2{margin-bottom:4px!important}.pcu-sheet .fuel-stock-card{gap:5px!important}.pcu-sheet .fuel-stock-card>div:first-of-type>div{min-width:0}</style><style>#tlTravelSortControls{display:none!important}.tl-summary-layout .tl-kpis{grid-template-columns:repeat(7,minmax(0,1fr))}.tl-kpi{background:linear-gradient(145deg,#fff,#f1f7fb);padding:10px;min-width:0}.kpi-label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600}.kpi-label i{font-style:normal;font-size:21px;color:#0785a7}.tl-kpi strong,.tl-kpi:last-child strong{font-size:clamp(28px,3vw,44px)!important;line-height:1.05;white-space:nowrap;margin:7px 0 2px}.tl-kpi small{color:#557084;font-size:12px}.kpi-stack{display:flex;height:8px;overflow:hidden;border-radius:5px;background:#e5edf3;margin-top:6px}.kpi-stack span{flex-basis:0}.kpi-stack-labels{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;font-size:10px}.kpi-group-1{background:#f6a13a}.kpi-group-2{background:#18a5bd}.kpi-group-3{background:#9672cd}.kpi-group-4{background:#64748b}.kpi-stack-labels span{padding:1px 4px;border-radius:4px;color:#102b45}.tl-table th[aria-sort=ascending]:after{content:' ▲';color:#7ee4ef}.tl-table th[aria-sort=descending]:after{content:' ▼';color:#7ee4ef}@media(max-width:760px){.tl-summary-layout .tl-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.tl-summary-layout .tl-kpi:last-child{grid-column:auto}}</style><style>.kpi-stack{height:23px;margin-top:7px}.kpi-stack span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#102b45;min-width:0;overflow:hidden}.kpi-stack-labels{display:none}</style><style>.tl-kpi{display:grid;grid-template-rows:38px auto auto 23px;align-content:start}.kpi-label{height:38px;align-items:center;line-height:1.15}.tl-kpi strong{align-self:start}.tl-vehicle-types{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:5px 0}.tl-type{display:flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid #d8e5ed;border-radius:9px;background:#f4f9fc;color:#163b56}.tl-type svg{width:92px;height:40px}.tl-type small{display:block;font-size:12px}.tl-type strong{font-size:26px;line-height:1}.tl-type-note{color:#64748b;font-size:11px}.tl-legend{margin:8px 0 10px}</style><style>.tl-kpi{grid-template-rows:38px auto auto}.tl-vehicle-types{align-items:center;gap:12px}.tl-round-panel{flex:1;min-width:260px;max-width:640px;margin-left:8px}.tl-round-matrix{width:100%;border-collapse:separate;border-spacing:5px 3px;text-align:center;font-size:13px;color:#163b56}.tl-round-matrix th{font-size:11px;font-weight:600;white-space:nowrap}.tl-round-matrix td{border-radius:5px;padding:3px 8px;font-weight:700;font-size:16px}.tl-round-matrix .round-total{background:#e6edf4}.tl-round-matrix .round-cell{background:linear-gradient(90deg,#b8dce9 var(--share),#f1f6f9 var(--share))}.tl-round-matrix .round-zero{color:#9aaab6}.tl-round-matrix .round-chip{width:35px}.tl-round-matrix .round-total{width:45px}@media(max-width:760px){.tl-round-panel{margin-left:0;min-width:100%;overflow:auto}}</style><style>.tl-round-matrix td{border-radius:12px;position:relative;isolation:isolate;overflow:hidden;white-space:nowrap}.tl-round-matrix .round-cell{background:#edf3f8}.tl-round-matrix .round-cell:before{content:'';position:absolute;inset:0 auto 0 0;width:var(--share);border-radius:12px;background:linear-gradient(100deg,#d4eaf4,#77bdd5);z-index:-1}.tl-round-matrix tr:nth-child(1) .round-cell:before{background:linear-gradient(100deg,#ffe7bd,#f4b45f)}.tl-round-matrix tr:nth-child(2) .round-cell:before{background:linear-gradient(100deg,#c8f0f2,#55becd)}.tl-round-matrix tr:nth-child(3) .round-cell:before{background:linear-gradient(100deg,#e9ddfa,#b49ae1)}.tl-round-matrix .round-chip.kpi-group-1{background:linear-gradient(120deg,#ffe2b0,#f6a13a)}.tl-round-matrix .round-chip.kpi-group-2{background:linear-gradient(120deg,#c4f0f2,#18a5bd)}.tl-round-matrix .round-chip.kpi-group-3{background:linear-gradient(120deg,#e7d9ff,#9672cd)}.tl-round-matrix .round-total{background:linear-gradient(120deg,#f3f7fc,#d8e5f0)}.tl-round-matrix .round-chip{width:65px}.tl-round-matrix .round-total{width:75px}</style><style>.tl-round-panel{margin-left:0;max-width:760px;flex:0 1 760px}.tl-round-matrix th{vertical-align:bottom}.tl-round-matrix .tl-type-header{display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:center;padding:3px 8px;border:0;background:transparent;white-space:nowrap}.tl-type-header svg{width:110px;height:38px}.tl-type-header strong{font-size:22px}.tl-type-header small{font-size:12px}.tl-round-matrix th:first-child,.tl-round-matrix th:nth-child(2){padding-bottom:8px}</style><style>.tl-summary-layout{display:grid!important;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:stretch}.tl-summary-layout .tl-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;min-width:0}.tl-summary-layout .tl-kpi:last-child{grid-column:span 2}.tl-summary-layout .tl-vehicle-types{min-width:0;margin:0;align-items:center;display:flex}.tl-summary-layout .tl-round-panel{flex:1;min-width:0;max-width:none;margin:0;overflow-x:auto}.tl-summary-layout .tl-round-matrix{width:100%}.tl-summary-layout .tl-kpi strong{font-size:clamp(26px,2.7vw,44px)!important}@media(max-width:850px){.tl-summary-layout{grid-template-columns:1fr}.tl-summary-layout .tl-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.tl-summary-layout .tl-kpi:last-child{grid-column:auto}.tl-summary-layout .tl-round-panel{min-width:0}}</style><style>.tl-summary-layout .tl-vehicle-types{width:100%;max-width:100%;box-sizing:border-box}.tl-summary-layout .tl-round-panel{width:100%;flex:1 1 0;overflow:visible}.tl-summary-layout .tl-round-matrix{table-layout:fixed;width:100%;max-width:100%;border-spacing:3px}.tl-summary-layout .tl-round-matrix th:first-child{width:16%}.tl-summary-layout .tl-round-matrix th:nth-child(2){width:19%}.tl-summary-layout .tl-round-matrix th,.tl-summary-layout .tl-round-matrix td{box-sizing:border-box;padding:3px 2px;white-space:normal;overflow-wrap:anywhere}.tl-summary-layout .tl-round-matrix td{font-size:clamp(11px,1.15vw,16px)}.tl-summary-layout .tl-round-matrix .round-chip,.tl-summary-layout .tl-round-matrix .round-total{width:auto}.tl-summary-layout .tl-type-header{min-width:0;width:100%;box-sizing:border-box;padding:2px;white-space:normal}.tl-summary-layout .tl-type-header svg{width:100%;max-width:110px;height:38px}.tl-summary-layout .tl-type-header small{font-size:clamp(10px,1vw,12px);overflow-wrap:anywhere}.tl-summary-layout .tl-type-header strong{font-size:20px}</style><style>.tl-summary-layout .tl-kpi{grid-template-rows:28px auto;padding:7px 9px;align-content:start}.tl-summary-layout .kpi-label{height:28px;font-size:clamp(10px,1vw,13px)}.kpi-value-line{display:flex;align-items:baseline;gap:4px;min-width:0;white-space:nowrap}.tl-summary-layout .kpi-value-line strong{margin:2px 0 0;font-size:clamp(24px,2.4vw,44px)!important;letter-spacing:-.045em}.tl-summary-layout .kpi-value-line small{font-size:clamp(9px,.8vw,12px);white-space:nowrap}.tl-summary-layout .tl-round-matrix td{padding:3px 1px;white-space:nowrap}.tl-round-matrix td b{font-size:clamp(22px,2.3vw,34px);line-height:1.05;letter-spacing:-.04em}.tl-round-matrix td small{font-size:clamp(10px,.85vw,13px);margin-left:3px;font-weight:500}.tl-summary-layout .tl-type-header strong{font-size:28px}.tl-summary-layout .tl-round-matrix th:first-child{width:19%}.tl-summary-layout .tl-round-matrix th:nth-child(2){width:20%}@media(max-width:500px){.tl-summary-layout .tl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tl-round-matrix td b{font-size:24px}}</style><style>.tl-summary-layout .kpi-label{font-size:clamp(12px,1.15vw,16px);line-height:1.05;gap:4px}.tl-summary-layout .kpi-label i{font-size:19px;flex-shrink:0}.tl-summary-layout .kpi-value-line{gap:3px}.tl-summary-layout .kpi-value-line small{font-size:clamp(11px,1vw,14px);letter-spacing:-.025em}.tl-summary-layout .tl-round-matrix th{font-size:clamp(12px,1.15vw,16px);line-height:1.1}.tl-summary-layout .tl-type-header small{font-size:clamp(12px,1.15vw,16px);line-height:1.1}.tl-summary-layout .tl-round-matrix td small{font-size:clamp(12px,1.1vw,16px);margin-left:2px}.tl-summary-layout .tl-type-header>div{font-size:clamp(12px,1.1vw,15px)}@media(min-width:851px) and (max-width:1150px){.tl-summary-layout .kpi-value-line small{font-size:11px}.tl-summary-layout .tl-round-matrix td small{font-size:12px}}</style>
 <style id="round-matrix-cell-centering">
