@@ -362,6 +362,8 @@ function renderFuelSummary(data){
  const date=iso=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(String(iso)))return String(iso||'—');const [y,m,d]=iso.split('-');return d+'/'+m+'/'+String(Number(y)+543).slice(-2)};
  source.textContent='ข้อมูลจริง ณ '+date(data.day)+' · effchn0/fuel-oil-web';
  const lots=Array.isArray(data.lots)?data.lots:[];
+ const lotPalette=['#2baf91','#3799d0','#9776ca','#ee9a3b'];
+ const lotColor=lotNo=>{const n=Number(String(lotNo).match(/\\d+/)?.[0]);return Number.isInteger(n)&&n>0?lotPalette[(n-1)%lotPalette.length]:'#8a98a8'};
  const trend=(Array.isArray(data.trend)?data.trend:[]).filter(p=>/^\d{4}-\d{2}-\d{2}$/.test(String(p.day)));
  const main=text('div','fo-lot-card','');main.textContent='';
  const title=text('div','fo-card-heading','สรุปการรับน้ำมันตามสัญญา');main.append(title);
@@ -376,7 +378,8 @@ function renderFuelSummary(data){
  const grid=document.createElement('div');grid.className='fo-lots';
  const head=text('div','fo-lot-row fo-lot-label','');for(const t of ['Lot / ช่วงรับน้ำมัน','รับจริง','คงเหลือ','สัญญา'])head.append(text('span','',t));grid.append(head);
  for(const lot of lots){
-  const row=text('div','fo-lot-row','');const label=text('span','fo-lot-name','');label.append(text('b','',lot.lotNo),text('small','',date(lot.startDate)+' – '+date(lot.endDate)));row.append(label);
+  const row=text('div','fo-lot-row','');row.style.setProperty('--fo-lot-color',lotColor(lot.lotNo));
+  const label=text('span','fo-lot-name','');label.append(text('b','',lot.lotNo),text('small','',date(lot.startDate)+' – '+date(lot.endDate)));row.append(label);
   const target=Number(lot.target)||0,receipt=Number(lot.received)||0,remaining=Number(lot.remaining)||0;
   for(const [value,kind] of [[receipt,'received'],[remaining,'remaining'],[target,'target']]){
    const cell=text('span','fo-lot-cell '+kind,'');const bar=text('i','fo-heat','');
@@ -388,7 +391,10 @@ function renderFuelSummary(data){
  if(!lots.length)grid.append(text('p','fo-status','ไม่มีข้อมูล Lot จาก Fuel Oil'));
  main.append(grid);
  const right=text('div','fo-right','');const panel=text('div','fo-chart-card','');panel.append(text('div','fo-card-heading','Effective Stock / Consumption / Receipts'));
- const legend=text('div','fo-chart-legend','');for(const [label,color] of [['Effective Stock','stock'],['Consumption','use'],['Receipts','receipt']])legend.append(text('span',color,'● '+label));panel.append(legend);
+ const legend=text('div','fo-chart-legend','');for(const [label,color] of [['Effective Stock','stock'],['Consumption','use']])legend.append(text('span',color,'● '+label));
+ for(const lot of lots){const item=text('span','fo-lot-legend','● '+lot.lotNo);item.style.color=lotColor(lot.lotNo);legend.append(item)}
+ if(trend.some(p=>p.receiptByLot&&Number(p.receiptByLot['ไม่ระบุ Lot'])>0))legend.append(text('span','fo-unallocated','● ไม่ระบุ Lot'));
+ panel.append(legend);
  const svgHost=text('div','fo-chart-host','');panel.append(svgHost);
  const status=text('div','fo-chart-note','');
  panel.append(status);
@@ -412,10 +418,24 @@ function renderFuelSummary(data){
   const stockParts=[];
   shown.forEach((p,i)=>{
    const xx=x(i),actual=Number(p.stock),hasStock=p.stock!==null&&p.stock!==undefined&&Number.isFinite(actual);
-   for(const [val,offset,color] of [[Number(p.consumption)||0,-barwidth/2,'#20aa98'],[Number(p.receipt)||0,barwidth/2,'#f4a72c']]){
-    const y=yf(val),rect=S('rect',{x:xx+offset-barwidth/2,y,width:barwidth,height:Math.max(0,T+ph-y),rx:1,fill:color,opacity:.75});
-    const title=S('title');title.textContent=p.day+' · '+(color==='#20aa98'?'ใช้':'รับ')+' '+number(val)+' ML';rect.append(title);svg.append(rect);
+   const used=Number(p.consumption)||0;
+   if(used>0){const y=yf(used),rect=S('rect',{x:xx-barwidth,y,width:barwidth,height:Math.max(0,T+ph-y),rx:1,fill:'#20aa98',opacity:.78});
+    const title=S('title');title.textContent=p.day+' · ใช้ '+number(used)+' ML';rect.append(title);svg.append(rect)}
+   // Each daily receipt is a stacked bar with the same Lot colors as its summary row.
+   const portions=p.receiptByLot&&typeof p.receiptByLot==='object'?p.receiptByLot:{};
+   let accum=0;
+   for(const [lotNo,raw] of Object.entries(portions)){
+    const amount=Math.max(0,Number(raw)||0);if(!amount)continue;
+    const base=yf(accum),top=yf(accum+amount);
+    const color=lotNo==='ไม่ระบุ Lot'?'#8a98a8':lotColor(lotNo);
+    const rect=S('rect',{x:xx+1,y:top,width:barwidth,height:Math.max(0,base-top),rx:1,fill:color,class:'fo-receipt-lot-bar','data-lot':lotNo});
+    const title=S('title');title.textContent=p.day+' · '+lotNo+' รับ '+number(amount)+' ML';rect.append(title);svg.append(rect);
+    accum+=amount;
    }
+   // Older production feeds do not include per-Lot daily allocation: mark
+   // unsplit receipt explicitly rather than inventing a Lot split.
+   if(!Object.keys(portions).length&&Number(p.receipt)>0){const value=Number(p.receipt),rect=S('rect',{x:xx+1,y:yf(value),width:barwidth,height:Math.max(0,yf(0)-yf(value)),fill:'#8a98a8',class:'fo-receipt-unallocated'});
+    const title=S('title');title.textContent=p.day+' · รับ '+number(value)+' ML · ยังไม่มีข้อมูลแยก Lot';rect.append(title);svg.append(rect)}
    if(hasStock)stockParts.push((i===0||shown[i-1].stock===null?'M':'L')+xx.toFixed(1)+' '+ys(actual).toFixed(1));
    if(hasStock&&(i===shown.length-1||i%Math.max(1,Math.floor(shown.length/12))===0)){let c=S('circle',{cx:xx,cy:ys(actual),r:2.3,fill:'#1773c8'});const title=S('title');title.textContent=p.day+' · Stock '+number(actual)+' ML';c.append(title);svg.append(c)}
   });
@@ -423,7 +443,7 @@ function renderFuelSummary(data){
   const step=Math.max(1,Math.ceil(shown.length/8));
   shown.forEach((p,i)=>{if(i%step!==0&&i!==shown.length-1)return;const tick=S('text',{x:x(i),y:H-18,'text-anchor':'middle',class:'fo-axis'});tick.textContent=date(p.day).slice(0,5);svg.append(tick)});
   svgHost.append(svg);
-  status.textContent='Stock หน่วย ML (แกนซ้าย) · ใช้/รับ ML ต่อวัน (แกนขวา) · '+date(shown[0].day)+' – '+date(shown[shown.length-1].day)+(data.gapDetected?' · ข้อมูล Stock ขาดช่วง':'');
+  status.textContent='สีการรับน้ำมันจัดสรรตามสัดส่วน Lot ในแผน Fuel Oil · Stock ML (ซ้าย) · ใช้/รับ ML/วัน (ขวา) · '+date(shown[0].day)+' – '+date(shown[shown.length-1].day)+(data.gapDetected?' · ข้อมูล Stock ขาดช่วง':'');
  };
  const choices=text('div','fo-chart-period','');for(const [label,days] of [['30 วัน',30],['60 วัน',60],['ทั้งหมด',0]]){const btn=text('button','',''+label);btn.type='button';if(days===30)btn.classList.add('active');btn.onclick=()=>{choices.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');makeChart(days)};choices.append(btn)}panel.querySelector('.fo-card-heading').append(choices);makeChart(30);right.append(panel);
  const snapshot=text('div','fo-snapshot','');snapshot.append(text('div','fo-card-heading','สถานะล่าสุด · '+date(data.day)));
