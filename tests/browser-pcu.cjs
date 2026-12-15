@@ -43,6 +43,8 @@ const out=path.resolve('tests/pcu-browser.png'),pngFile=path.resolve('tests/pcu-
   assert.equal(await page.locator('#foSummary .fo-lot-row:not(.fo-lot-label)').count(),2,'receipts render from connected Fuel Oil data');
   assert.equal(await page.locator('#foSummary .fo-chart-host svg').count(),1,'live stock and flow chart renders');
   assert.equal(await page.locator('#foSummary .fo-snapshot-stat').count(),3,'latest stock, receipt and use are shown');
+  assert.equal(await page.locator('#foSummary .fo-lot-row:not(.fo-lot-label) .fo-heat').count(),2*3,'all lot heatmap cells');
+  assert.equal(await page.locator('#foSummary .fo-lot-legend').count(),2,'each lot has graph legend');
   assert((await page.locator('#foSummary').textContent()).includes('65.500'),'fuel totals come from mocked live feed');
 
   assert.equal(await page.locator('#pcuCard .pcu-bar-normal, #pcuCard .pcu-bar-over').count(),12);
