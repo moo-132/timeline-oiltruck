@@ -363,7 +363,7 @@ function renderFuelSummary(data){
  source.textContent='ข้อมูลจริง ณ '+date(data.day)+' · effchn0/fuel-oil-web';
  const lots=Array.isArray(data.lots)?data.lots:[];
  const lotPalette=['#2baf91','#3799d0','#9776ca','#ee9a3b'];
- const lotColor=lotNo=>{const n=Number(String(lotNo).match(/\\d+/)?.[0]);return Number.isInteger(n)&&n>0?lotPalette[(n-1)%lotPalette.length]:'#8a98a8'};
+ const lotColor=lotNo=>{const n=Number(String(lotNo).match(/\d+/)?.[0]);return Number.isInteger(n)&&n>0?lotPalette[(n-1)%lotPalette.length]:'#8a98a8'};
  const trend=(Array.isArray(data.trend)?data.trend:[]).filter(p=>/^\d{4}-\d{2}-\d{2}$/.test(String(p.day)));
  const main=text('div','fo-lot-card','');main.textContent='';
  const title=text('div','fo-card-heading','สรุปการรับน้ำมันตามสัญญา');main.append(title);
