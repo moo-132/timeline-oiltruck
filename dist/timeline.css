@@ -148,3 +148,15 @@
 @media(max-width:900px){.fo-content{grid-template-columns:1fr}.fo-source{white-space:normal;text-align:right}.fo-metric strong{font-size:19px}}
 @media(max-width:520px){.fo-panel{padding:12px}.fo-head h2{font-size:17px}.fo-head{align-items:flex-start}.fo-metrics{gap:4px}.fo-metric{padding:7px 5px}.fo-metric strong{font-size:14px}.fo-lot-row{grid-template-columns:minmax(95px,1.1fr) repeat(3,minmax(55px,1fr));gap:3px}.fo-lot-cell b{font-size:10px}.fo-chart-period{flex-wrap:wrap}}
 @media print{.fo-panel,.fo-lot-card,.fo-chart-card,.fo-snapshot{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Consistent Lot colors in receipt table and stacked trend bars. */
+.fo-lot-row:not(.fo-lot-label) .fo-lot-name b{color:var(--fo-lot-color,#476887)}
+.fo-lot-row:not(.fo-lot-label) .fo-lot-name{border-left:3px solid var(--fo-lot-color,#c9d5df);padding-left:7px}
+.fo-lot-row:not(.fo-lot-label) .fo-lot-cell .fo-heat,
+.fo-lot-row:not(.fo-lot-label) .fo-lot-cell.remaining .fo-heat,
+.fo-lot-row:not(.fo-lot-label) .fo-lot-cell.target .fo-heat{background:var(--fo-lot-color,#7b95a9);opacity:.32;z-index:0}
+.fo-lot-row:not(.fo-lot-label) .fo-lot-cell b{position:relative;z-index:1}
+.fo-chart-legend{flex-wrap:wrap;gap:5px 12px}
+.fo-chart-legend .fo-lot-legend{font-weight:700}
+.fo-chart-legend .fo-unallocated{color:#8a98a8}
+.fo-receipt-lot-bar{opacity:.9}
