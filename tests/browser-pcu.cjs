@@ -28,7 +28,7 @@ const out=path.resolve('tests/pcu-browser.png'),pngFile=path.resolve('tests/pcu-
   await page.route(url=>url.href.includes('action=oilTruckSummary'),route=>{
    const url=new URL(route.request().url()),callback=url.searchParams.get('callback');
    if(!/^[A-Za-z_$][A-Za-z0-9_$]{0,80}$/.test(callback||''))throw Error('Missing Fuel Oil callback');
-   const trend=Array.from({length:30},(_,i)=>({day:'2026-11-'+String(i+1).padStart(2,'0'),stock:11-i*.12,receipt:i%3?1:0,consumption:0.8}));
+   const trend=Array.from({length:30},(_,i)=>({day:'2026-11-'+String(i+1).padStart(2,'0'),stock:11-i*.12,receipt:i%3?1:0,consumption:0.8,receiptByLot:i%3?{'Lot 1':.35,'Lot 2':.65}:{}}));
    return route.fulfill({status:200,contentType:'application/javascript',body:callback+'('+JSON.stringify({ok:true,source:'effchn0/fuel-oil-web',day:'2026-11-30',stock:7.52,receipt:1,consumption:.8,receivedTotal:65.5,remainingTotal:8.6,targetTotal:74.1,lots:[{lotNo:'Lot 1',startDate:'2026-09-30',endDate:'2026-10-08',target:32,received:32,remaining:0},{lotNo:'Lot 2',startDate:'2026-10-09',endDate:'2026-11-26',target:42.1,received:33.5,remaining:8.6}],trend})+');'});
   });
   await page.route(url=>url.href.includes('action=latestEffectiveStock'),route=>{
@@ -45,6 +45,9 @@ const out=path.resolve('tests/pcu-browser.png'),pngFile=path.resolve('tests/pcu-
   assert.equal(await page.locator('#foSummary .fo-snapshot-stat').count(),3,'latest stock, receipt and use are shown');
   assert.equal(await page.locator('#foSummary .fo-lot-row:not(.fo-lot-label) .fo-heat').count(),2*3,'all lot heatmap cells');
   assert.equal(await page.locator('#foSummary .fo-lot-legend').count(),2,'each lot has graph legend');
+  assert((await page.locator('#foSummary .fo-receipt-lot-bar').count())>2,'stacked daily bar is split by real Lot allocations');
+  assert.deepEqual(await page.locator('#foSummary .fo-receipt-lot-bar').evaluateAll(nodes=>[...new Set(nodes.map(n=>n.getAttribute('data-lot')))].sort()),['Lot 1','Lot 2'],'daily receipt bars retain Lot identity');
+  assert(await page.locator('#foSummary .fo-lot-row:not(.fo-lot-label)').first().evaluate(el=>!!el.style.getPropertyValue('--fo-lot-color')),'lot summary uses consistent category color');
   assert((await page.locator('#foSummary').textContent()).includes('65.500'),'fuel totals come from mocked live feed');
 
   assert.equal(await page.locator('#pcuCard .pcu-bar-normal, #pcuCard .pcu-bar-over').count(),12);
