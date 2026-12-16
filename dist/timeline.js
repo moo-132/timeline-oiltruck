@@ -367,9 +367,12 @@ function renderFuelSummary(data){
  const trend=(Array.isArray(data.trend)?data.trend:[]).filter(p=>/^\d{4}-\d{2}-\d{2}$/.test(String(p.day)));
  const main=text('div','fo-lot-card','');main.textContent='';
  const title=text('div','fo-card-heading','สรุปการรับน้ำมันตามสัญญา');main.append(title);
+ const activeLots=lots.filter(lot=>/^\d{4}-\d{2}-\d{2}$/.test(String(lot.startDate||''))&&String(lot.startDate)<=String(data.day)&&(!lot.endDate||String(lot.endDate)>=String(data.day)));
+ const currentLot=activeLots.sort((a,b)=>String(b.startDate).localeCompare(String(a.startDate)))[0]||null;
+ const currentRemaining=currentLot?Math.max(0,Number(currentLot.remaining)||0):null;
  const tiles=document.createElement('div');tiles.className='fo-metrics';
- for(const [caption,value,cls] of [['รับแล้วรวม',data.receivedTotal,'received'],['คงเหลือตามสัญญา',data.remainingTotal,'remaining'],['รวมตามสัญญา',data.targetTotal,'target']]){
-  const box=text('div','fo-metric '+cls,'');box.append(text('small','',caption),text('strong','',number(value)+' ML'));tiles.append(box)
+ for(const [caption,value,cls] of [['รับแล้วรวม',data.receivedTotal,'received'],['คงเหลือสัญญาปัจจุบัน'+(currentLot?' ('+currentLot.lotNo+')':''),currentRemaining,'remaining'],['รวมตามสัญญา',data.targetTotal,'target']]){
+  const box=text('div','fo-metric '+cls,'');box.append(text('small','',caption),text('strong','',(value===null?'—':number(value)+' ML')));tiles.append(box)
  }
  main.append(tiles);
  const pct=Number(data.targetTotal)>0?Math.min(100,Number(data.receivedTotal)/Number(data.targetTotal)*100):0;
@@ -404,7 +407,7 @@ function renderFuelSummary(data){
   if(!shown.length){svgHost.append(text('p','fo-status','ยังไม่มีข้อมูลกราฟแนวโน้ม'));return}
   const ns='http://www.w3.org/2000/svg';
   const S=(tag,attr={})=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attr))el.setAttribute(k,String(v));return el};
-  const W=940,H=290,L=46,R=46,T=22,B=48,pw=W-L-R,ph=H-T-B;
+  const W=Math.max(500,Math.round(svgHost.getBoundingClientRect().width||600)),H=Math.max(270,Math.min(370,Math.round(W*.55))),L=46,R=46,T=22,B=48,pw=W-L-R,ph=H-T-B;
   const valid=shown.filter(p=>Number.isFinite(Number(p.stock))&&p.stock!==null);
   const maxStock=Math.max(18,...valid.map(p=>Number(p.stock)))*1.05;
   const maxFlow=Math.max(1.6,...shown.map(p=>Math.max(Number(p.receipt)||0,Number(p.consumption)||0)))*1.12;
@@ -445,7 +448,7 @@ function renderFuelSummary(data){
   svgHost.append(svg);
   status.textContent='สีการรับน้ำมันจัดสรรตามสัดส่วน Lot ในแผน Fuel Oil · Stock ML (ซ้าย) · ใช้/รับ ML/วัน (ขวา) · '+date(shown[0].day)+' – '+date(shown[shown.length-1].day)+(data.gapDetected?' · ข้อมูล Stock ขาดช่วง':'');
  };
- const choices=text('div','fo-chart-period','');for(const [label,days] of [['30 วัน',30],['60 วัน',60],['ทั้งหมด',0]]){const btn=text('button','',''+label);btn.type='button';if(days===30)btn.classList.add('active');btn.onclick=()=>{choices.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');makeChart(days)};choices.append(btn)}panel.querySelector('.fo-card-heading').append(choices);makeChart(30);right.append(panel);
+ const choices=text('div','fo-chart-period','');for(const [label,days] of [['30 วัน',30],['60 วัน',60],['ทั้งหมด',0]]){const btn=text('button','',''+label);btn.type='button';if(days===0)btn.classList.add('active');btn.onclick=()=>{choices.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');makeChart(days)};choices.append(btn)}panel.querySelector('.fo-card-heading').append(choices);makeChart(0);right.append(panel);
  const snapshot=text('div','fo-snapshot','');snapshot.append(text('div','fo-card-heading','สถานะล่าสุด · '+date(data.day)));
  for(const [label,value,unit,kind] of [['Effective Stock',data.stock,'ML','stock'],['รับวันนี้',data.receipt,'ML','receipt'],['ใช้วันนี้',data.consumption,'ML','use']]){
   const stat=text('div','fo-snapshot-stat '+kind,'');stat.append(text('span','',label),text('strong','',number(value)+' '+unit));snapshot.append(stat);
