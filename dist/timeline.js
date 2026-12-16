@@ -401,7 +401,9 @@ function renderFuelSummary(data){
  const svgHost=text('div','fo-chart-host','');panel.append(svgHost);
  const status=text('div','fo-chart-note','');
  panel.append(status);
+ let currentChartPeriod=0;
  const makeChart=(period)=>{
+  currentChartPeriod=period;
   const shown=period===0?trend:trend.slice(-period);
   svgHost.replaceChildren();
   if(!shown.length){svgHost.append(text('p','fo-status','ยังไม่มีข้อมูลกราฟแนวโน้ม'));return}
@@ -448,13 +450,29 @@ function renderFuelSummary(data){
   svgHost.append(svg);
   status.textContent='สีการรับน้ำมันจัดสรรตามสัดส่วน Lot ในแผน Fuel Oil · Stock ML (ซ้าย) · ใช้/รับ ML/วัน (ขวา) · '+date(shown[0].day)+' – '+date(shown[shown.length-1].day)+(data.gapDetected?' · ข้อมูล Stock ขาดช่วง':'');
  };
- const choices=text('div','fo-chart-period','');for(const [label,days] of [['30 วัน',30],['60 วัน',60],['ทั้งหมด',0]]){const btn=text('button','',''+label);btn.type='button';if(days===0)btn.classList.add('active');btn.onclick=()=>{choices.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');makeChart(days)};choices.append(btn)}panel.querySelector('.fo-card-heading').append(choices);makeChart(0);right.append(panel);
+ const choices=text('div','fo-chart-period','');for(const [label,days] of [['30 วัน',30],['60 วัน',60],['ทั้งหมด',0]]){const btn=text('button','',''+label);btn.type='button';if(days===0)btn.classList.add('active');btn.onclick=()=>{choices.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');makeChart(days)};choices.append(btn)}panel.querySelector('.fo-card-heading').append(choices);right.append(panel);
  const snapshot=text('div','fo-snapshot','');snapshot.append(text('div','fo-card-heading','สถานะล่าสุด · '+date(data.day)));
  for(const [label,value,unit,kind] of [['Effective Stock',data.stock,'ML','stock'],['รับวันนี้',data.receipt,'ML','receipt'],['ใช้วันนี้',data.consumption,'ML','use']]){
   const stat=text('div','fo-snapshot-stat '+kind,'');stat.append(text('span','',label),text('strong','',number(value)+' '+unit));snapshot.append(stat);
  }
  right.append(snapshot);
  host.replaceChildren(main,right);
+ // Measure only after the chart card is attached to the live layout.
+ makeChart(0);
+ if(typeof ResizeObserver!=='undefined'){
+  let lastChartWidth=Math.round(svgHost.getBoundingClientRect().width);
+  const observer=new ResizeObserver(entries=>{
+   const width=Math.round(entries[0]?.contentRect.width||0);
+   if(width>0&&Math.abs(width-lastChartWidth)>2){
+    lastChartWidth=width;
+    makeChart(currentChartPeriod);
+   }
+  });
+  observer.observe(svgHost);
+  // Disconnect when summary gets replaced with a fresh data snapshot.
+  if(host._foChartObserver)host._foChartObserver.disconnect();
+  host._foChartObserver=observer;
+ }
 }
 async function refreshFuelSummary(){
  const source=document.getElementById('foSource'),area=document.getElementById('foContent');
