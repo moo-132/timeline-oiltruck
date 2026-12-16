@@ -127,8 +127,8 @@
 .fo-source{font-size:11px;color:#66829a;white-space:nowrap}.fo-content{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:14px;align-items:stretch}
 .fo-lot-card,.fo-chart-card,.fo-snapshot{border:1px solid #e0e9f3;border-radius:13px;background:#fff;padding:14px;min-width:0;box-shadow:0 1px 6px #1a4c7310}
 .fo-card-heading{font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#214763}
-.fo-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.fo-metric{padding:9px 8px;border-radius:9px;border:1px solid #e1eaf1;background:#f7fbfc}
-.fo-metric small{display:block;color:#6e8395;font-size:10px;white-space:normal}.fo-metric strong{display:block;color:#1c8d82;font-size:clamp(23px,2.15vw,31px);font-weight:850;letter-spacing:-.035em;white-space:nowrap;margin-top:4px}
+.fo-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.fo-metric{padding:9px 8px;border-radius:9px;border:1px solid #e1eaf1;background:#f7fbfc;display:grid;grid-template-rows:52px minmax(38px,auto);align-content:start;min-width:0}
+.fo-metric small{display:block;color:#6e8395;font-size:10px;white-space:normal;align-self:start;line-height:1.4;overflow-wrap:anywhere}.fo-metric strong{display:block;color:#1c8d82;font-size:clamp(23px,2.15vw,31px);font-weight:850;letter-spacing:-.035em;white-space:nowrap;margin:0;align-self:end;line-height:1.1;font-variant-numeric:tabular-nums}
 .fo-metric.remaining strong{color:#b57c26}.fo-metric.target strong{color:#8267b6}
 .fo-progress{height:7px;background:#e5edf4;border-radius:20px;overflow:hidden}.fo-progress span{display:block;height:100%;background:linear-gradient(90deg,#199d89,#836bcc);border-radius:20px}
 .fo-pct{text-align:right;font-size:11px;color:#59738a;margin-top:4px}
