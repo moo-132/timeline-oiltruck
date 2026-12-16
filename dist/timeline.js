@@ -280,7 +280,7 @@ async function exportReportPng(includePcu,button){
     const fuelSvg=fuelHost?.querySelector('svg');
     if(fuelSvg){
      const boxWidth=Math.round(fuelHost.getBoundingClientRect().width);
-     const vb=(fuelSvg.getAttribute('viewBox')||'0 0 600 300').trim().split(/[\\s,]+/).map(Number);
+     const vb=(fuelSvg.getAttribute('viewBox')||'0 0 600 300').trim().split(/[\s,]+/).map(Number);
      const viewW=vb[2]||600,viewH=vb[3]||300;
      if(boxWidth>100){
       const graphW=boxWidth,graphH=Math.max(260,Math.round(graphW*viewH/viewW));
