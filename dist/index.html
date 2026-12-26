@@ -1236,7 +1236,7 @@ function forecast(){
  if(plan&&plan.baseDay>=raw.day){
   const latestGap=Math.round((Date.parse(plan.baseDay+'T00:00:00Z')-Date.parse(raw.day+'T00:00:00Z'))/86400000);
   if(latestGap<=120){
-   const sourceTrend=new Map((window.fuelOilLiveTrend||[]).filter(p=>p&&/^\\d{4}-\\d{2}-\\d{2}$/.test(String(p.day))).map(p=>[p.day,p]));
+   const sourceTrend=new Map((window.fuelOilLiveTrend||[]).filter(p=>p&&/^\d{4}-\d{2}-\d{2}$/.test(String(p.day))).map(p=>[p.day,p]));
    let stockAtLatest=amount;
    for(let n=Math.max(1,Math.floor(days)+1);n<=latestGap;n++){
     const day=new Date(Date.parse(raw.day+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
