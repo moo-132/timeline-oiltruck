@@ -896,7 +896,7 @@ function renderTankProjection(container,raw,projected){
   if(!dateRe.test(day)||opening.some(x=>x.el.value==='')||receives.some(x=>x.el.value==='')||uses.some(x=>x.el.value==='')){result.textContent='กรอกวันที่ ยอดตั้งต้นทั้ง 3 ถัง และสัดส่วนรับเข้า/ใช้งานให้ครบ';return}
   if(day>projected.day){result.textContent='วันที่ตั้งต้นต้องไม่ใหม่กว่าวันที่คำนวณ';return}
   const sum=x=>x.reduce((a,b)=>a+b,0);
-  if([...[...open,inPct,outPct]].some(v=>!Number.isFinite(v)||v<0)||Math.abs(sum(inPct)-100)>.01||Math.abs(sum(outPct)-100)>.01){result.textContent='สัดส่วนรับเข้าและใช้งานแต่ละชุดต้องรวม 100% และทุกค่าต้องไม่ติดลบ';return}
+  if([...open,...inPct,...outPct].some(v=>!Number.isFinite(v)||v<0)||Math.abs(sum(inPct)-100)>.01||Math.abs(sum(outPct)-100)>.01){result.textContent='สัดส่วนรับเข้าและใช้งานแต่ละชุดต้องรวม 100% และทุกค่าต้องไม่ติดลบ';return}
   const cap=[13,13,1.1];
   if(open.some((v,i)=>v>cap[i]+.001)){result.textContent='ยอดตั้งต้นเกินความจุที่ตั้งไว้ (Tank 1/2 = 13 ML, Tank 3 = 1.1 ML)';return}
   try{localStorage.setItem('chnTimelineTankProjectionV1',JSON.stringify({day,open,inPct,outPct}))}catch(_){}
@@ -915,7 +915,7 @@ function renderTankProjection(container,raw,projected){
   result.textContent='ประมาณการ ณ '+projected.day+'\n'+v.map((x,i)=>'Tank '+(i+1)+' ≈ '+x.toFixed(3)+' ML').join('\n')+'\nรวม ≈ '+sum(v).toFixed(3)+' ML'+(bad?'\n⚠ มีถังต่ำกว่า 0 หรือเกินความจุ ต้องแก้สัดส่วน/ข้อมูลตั้งต้น':'')+(gaps?'\n⚠ วันไม่มีข้อมูลต้นทาง '+gaps+' วัน':'')+(assumptions?'\nใช้ค่าประมาณการ '+assumptions+' วัน':'')+anchorWarning;
  }
  save.onclick=calc;
- if(cfg.day&&Array.isArray(cfg.open)&&Array.isArray(cfg.inPct)&&Array.isArray(cfg.outPct))calc();
+ if(cfg.day&&Array.isArray(cfg.open)&&Array.isArray(cfg.inPct)&&Array.isArray(cfg.outPct)){line.open=true;calc()}
 }
 
 function renderFuelSummary(data){
